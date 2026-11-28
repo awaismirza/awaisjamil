@@ -22,7 +22,7 @@ export const appSwitch = {
   accentSoft: 'rgba(71, 99, 202, 0.12)',
   download: {
     kind: 'website',
-    url: '/app-switch/downloads/App-Switch-1.5.1-arm64.dmg',
+    url: '/app-switch/downloads/App-Switch-1.6-arm64.dmg',
     label: 'Download and try free',
     compactLabel: 'Download and try free',
   },
@@ -31,7 +31,7 @@ export const appSwitch = {
     headline: 'Left ⌘ for Calendar.',
     headlineAccent: 'Right ⌘ for Notes.',
     sub: `Give each side of your keyboard its own app shortcuts. Try unlimited shortcuts free for 15 days, then keep three free. ${checkout ? 'Unlock Unlimited for a one-time US$4.99 (A$4.99 in Australia).' : 'Unlimited will cost US$4.99 once (A$4.99 in Australia). Paid upgrades are coming soon.'}`,
-    ctaNote: 'Version 1.5.1 · Apple silicon · macOS 13 or later. Signed by Awais Jamil and notarized by Apple.',
+    ctaNote: 'Version 1.6 · Apple silicon · macOS 13 or later. Signed by Awais Jamil and notarized by Apple.',
     heroShot: '/app-switch/editor.png',
     heroShotAlt: 'App Switch shortcut editor with Right Command and K assigned to Notes',
   },
@@ -41,12 +41,13 @@ export const appSwitch = {
     src: '/app-switch/shortcuts.png',
     alt: 'My Shortcuts lists Calendar, Finder, Mail and Notes with their assigned keys',
     title: 'My Shortcuts',
-    caption: 'See which keys belong to each app. Open an assignment to change the keys or what happens when you press them.',
+    caption: 'Use the switch beside an app to pause its shortcut, or pause all app shortcuts from the top of My Shortcuts.',
   }],
   featuresTitle: 'Decide what each keypress does',
   features: [
     { icon: Keyboard, title: 'Use either side', description: 'Assign left and right Command, Option, Shift or Control independently. Tap a modifier on its own or pair it with a character key.' },
     { icon: PanelsTopLeft, title: 'Bring an app forward', description: 'Launch a closed app, focus a running app, or tap again to hide it. Choose running-only mode to leave the keypress alone when the app is closed.' },
+    { icon: PanelsTopLeft, title: 'Snap and restore windows', description: 'Enable Window Shortcuts to arrange windows in halves, thirds or corners. Edit the default keys and use Restore to return a window to its original size and position.' },
     { icon: ArchiveRestore, title: 'Take your shortcuts along', description: 'Export your assignments as a JSON file. On another Mac, restore the whole library or merge it and review conflicts individually.' },
   ],
   pricing: {
