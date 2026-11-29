@@ -133,7 +133,8 @@ export function ProductSiteLayout({ productSlug }) {
         <div
           className={clsx(
             'border-b transition-colors duration-500',
-            scrolled || open ? 'border-line/60 bg-canvas/75 backdrop-blur-xl' : 'border-transparent bg-transparent',
+            scrolled || open ? 'border-line/60 backdrop-blur-xl' : 'border-transparent bg-transparent',
+            open ? 'bg-grid bg-canvas' : scrolled && 'bg-canvas/75',
           )}
         >
           <nav className="section-shell flex h-16 items-center justify-between gap-4">

@@ -82,17 +82,17 @@ export function ProductsNavDropdown({ className }) {
             style={{ x: '-50%' }}
             transition={{ duration: 0.35, ease }}
           >
-            <div className="glass overflow-hidden rounded-3xl p-2 shadow-soft">
-              <div className="grid grid-cols-2 gap-1">
+            <div className="bg-grid overflow-hidden rounded-3xl border border-line/70 bg-surface p-3 shadow-soft">
+              <div className="grid grid-cols-2 gap-2">
                 {products.map((product, index) => {
                   const external = isExternalHref(product.href)
                   const rowClasses =
-                    'group flex items-center gap-3 rounded-2xl p-2.5 text-left transition-colors hover:bg-mist focus-ring'
+                    'focus-ring group flex h-full items-center gap-3 rounded-2xl border border-line bg-surface p-2.5 text-left shadow-line transition-colors hover:border-ink/20 hover:bg-mist'
                   const content = (
                     <>
-                      <ProductIcon isDark={isDark} product={product} />
+                      <ProductIcon className="h-10 w-10" isDark={isDark} product={product} />
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                        <span className="flex items-center gap-1.5 text-base font-semibold tracking-tight text-ink">
                           <span className="truncate">{product.title}</span>
                           {external ? <ArrowUpRight className="shrink-0 text-slate" size={13} /> : null}
                         </span>
@@ -122,7 +122,7 @@ export function ProductsNavDropdown({ className }) {
                 })}
               </div>
               <Link
-                className="focus-ring group mt-1 flex items-center justify-between rounded-2xl bg-mist px-4 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-canvas"
+                className="focus-ring group mt-2 flex items-center justify-between rounded-2xl bg-mist px-4 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-canvas"
                 onClick={() => setOpen(false)}
                 to="/products"
               >

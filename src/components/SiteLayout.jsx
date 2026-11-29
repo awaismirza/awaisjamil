@@ -81,7 +81,7 @@ function MobileMenu({ onClose }) {
   return (
     <motion.div
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-40 overflow-y-auto bg-canvas/95 backdrop-blur-2xl lg:hidden"
+      className="bg-grid fixed inset-0 z-40 overflow-y-auto bg-canvas lg:hidden"
       exit={{ opacity: 0, transition: { duration: 0.25 } }}
       initial={{ opacity: 0 }}
     >
@@ -115,10 +115,10 @@ function MobileMenu({ onClose }) {
                 <div className="grid grid-cols-2 gap-2 pb-5">
                   {products.map((product) => {
                     const classes =
-                      'focus-ring flex items-center gap-2.5 rounded-2xl border border-line bg-surface/60 p-2 text-sm font-medium text-ink'
+                      'focus-ring flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-2 text-sm font-semibold text-ink shadow-line'
                     const content = (
                       <>
-                        <ProductIcon className="h-8 w-8" isDark={isDark} product={product} />
+                        <ProductIcon className="h-9 w-9" isDark={isDark} product={product} />
                         <span className="truncate">{product.title}</span>
                       </>
                     )
