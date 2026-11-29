@@ -8,6 +8,8 @@ export const site = {
     headline: 'I build the agent harnesses and skills that make engineering teams agentic-first.',
     summary:
       'AI Lead in Melbourne, building custom agents, skill libraries, guardrails and developer tooling so teams can use coding agents consistently and safely.',
+    // Trailing phrase of `headline` rendered with the accent serif treatment.
+    highlight: 'agentic-first.',
     alsoLine: 'I also design and ship web and mobile products.',
   },
   consulting: {
@@ -18,7 +20,7 @@ export const site = {
     emailSubject: 'Consulting enquiry',
     notification: 'New consulting enquiry',
   },
-  email: 'owaesmirza@gmail.com',
+  email: 'awais@awaisjamil.com',
   // Consulting phone. The hero contact panel shows the call button only when set.
   phone: '+61 426 782 255',
   availability: 'Available for selective product builds and senior engineering partnerships.',

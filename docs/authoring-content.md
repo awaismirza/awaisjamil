@@ -91,12 +91,13 @@ The standard overview renderer reads these optional sections when present:
 | `facts` | Short platform/pricing/privacy facts below the hero |
 | `hero` | Eyebrow, two-part heading, product copy, app screenshot, badges, and optional CTAs |
 | `metrics` | Concise proof points |
-| `screenshots` | App/gallery screenshots; use `src`, `alt`, `title`, and `caption` |
+| `screenshots` | App/gallery screenshots; use `src`, `alt`, `title`, and `caption`. Set `screenshotFormat: 'desktop'` for full-width landscape captures. |
 | `features` | Feature cards, each with a `lucide-react` icon, title, and accurate description |
 | `howItWorks` | Three-step explainer |
 | `pricing` | Plan names, prices, features, notes, and one highlighted plan |
-| `closing` | Final CTA copy |
+| `closing` | Final CTA copy with `title` and `sub`. Set `secondaryAction` with `href`, `label`, and an optional Lucide `icon` to add a link after the download button. For `directPages`, the overview text fallback also shows the closing copy and secondary link. |
 | `timerShowcase` or `recordingShowcase` | Optional hero animation supported by `ProductOverviewPage` |
+| `directPages` | Set to `true` when a product needs direct GitHub Pages URLs without the 404 redirect. The Vite build writes a directory index for each product route with a text fallback from the same product data. |
 
 If a new visual treatment is necessary, make it a reusable component in `src/components/product/` and add only an opt-in data field. It must be decorative when it does not convey essential information, respect `prefers-reduced-motion`, and work in both themes.
 
@@ -196,12 +197,15 @@ Entries render on the full `/experience` timeline and the home-page preview, whi
 
 ## Design and accessibility rules
 
-- Use established shared components, Tailwind tokens/classes, `section-shell`, `section-label`, and `focus-ring` instead of ad-hoc page systems.
-- Reuse the card rhythm: `rounded-md` or `rounded-2xl`, `border-line`, `bg-white`/`bg-mist`, `shadow-line`/`shadow-soft`, and responsive `sm:`/`md:`/`lg:` variants as used by neighboring components.
-- All changes must remain legible in dark mode. The global `.dark` rules adapt the common background, text, border, and shadow classes; check any custom colors, gradients, images, and inline styles separately.
+- Colours are CSS-variable tokens defined in `src/index.css` (`--c-*`) and exposed as Tailwind colours in `tailwind.config.js`: `canvas`, `surface`, `mist`, `line`, `ink`, `slate`, `accent`, `accent-ink`, `violet`, and `coral`. Light and dark values swap under `.dark`, so use these tokens rather than raw hex or `dark:` overrides. Use `accent-ink` for accent-coloured text (it meets contrast); `accent` is for fills and glows.
+- Typography: Geist (`font-sans`/`font-display`), Geist Mono (`font-mono`) for labels and metadata, and Instrument Serif italic (`font-serif`) only for short accent phrases. Fonts are self-hosted through `@fontsource` packages imported in `src/main.jsx`.
+- Use the shared building blocks instead of ad-hoc page systems: `section-shell`, `section-label`, `focus-ring`, `card`, `chip`, `glass`, `PageHero`/`SectionHeading`, `Button`, `CTASection`, and the motion primitives in `src/components/fx/` (`Spotlight`, `SplitWords`, `Backdrop`, `Marquee`, `Counter`, `Magnetic`, `HorizontalScroll`, `ScrollProgress`).
+- Product mini-sites are tinted through `--accent`, `--accent-dark`, `--accent-soft`, `--accent-line`, and `--accent-glow`, which `ProductSiteLayout` derives from the product definition. Use those variables (for example `text-[var(--accent)]`) inside product components.
+- Portfolio cards and menus read a registered product's icon, accent, and App Store availability from its mini-site definition through `src/lib/productMeta.js`; only set `icon` in `src/data/products.js` when a card needs to override it.
+- Motion uses Framer Motion with the shared easing and variants in `src/lib/animation.js`. `MotionConfig reducedMotion="user"` in `src/main.jsx` disables transform animation for reduced-motion users, and `index.css` stops CSS animations; any new looping or scroll-driven effect must still render a complete, readable final state without motion. Decorative motion graphics are `aria-hidden`.
+- All changes must remain legible in both themes. Check custom colours, gradients, images, and inline styles in light and dark mode.
 - Preserve keyboard-visible focus, semantic headings, readable contrast, image `alt` text, and accessible labels.
-- Motion should use existing Framer Motion patterns and honor reduced-motion preferences whenever it is more than a simple entrance effect.
-- Keep copy direct and human. Claims in product marketing, pricing, privacy, terms, and support must agree with one another.
+- Keep copy direct and human. Claims in product marketing, pricing, privacy, terms, and support must agree with one another, and decorative motion graphics must not invent product claims or metrics.
 
 ## Validation and handoff
 
@@ -216,3 +220,13 @@ npm run build
 Also inspect `git diff --check` and the final `git status`. For visual changes, run the local site and check the target product page on desktop/mobile widths and in both light and dark themes. Confirm all four internal product URLs load, the product appears on `/products` and in the Products navigation, the support mail link is correct, and screenshots resolve.
 
 When asked to commit or publish, use a focused branch and commit. Never include unrelated working-tree changes.
+
+Download definitions may supply `label` and `compactLabel` for a direct website download destination (`kind: 'website'`); App Store and GitHub defaults remain available.
+
+Use optional `accentOnDark` to increase accent contrast in dark mode without changing the light theme.
+
+WordsCut's optional hosted checkout URL comes from `VITE_WORDSCUT_CHECKOUT_URL` (Pages repository variable `WORDSCUT_CHECKOUT_URL`). An unset value renders a contact CTA while the paid release is in preparation. Set it only after pricing, purchase terms, licensing and actual customer delivery have been approved and tested. It is a public HTTPS URL, never an API key. WordsCut builds and releases are handled in the private application repository, not here.
+
+A product with `publicPath` uses that canonical path for its overview, legal and support pages. Combine it with `directPages` to publish first-party-only documents there. Set `reloadDocument: true` on its portfolio card to enter the standalone document. A desktop product may set `hero.heroShot` to an editor capture. A product can set `support.primaryLink` with `href` and `label` to show a prominent action on its support page. Pricing plans accept an optional `cta` with `href` and `label` for hosted purchases.
+
+For App Switch, the Pages variable `APP_SWITCH_CHECKOUT_URL` exposes an optional hosted purchase link after fulfilment is available. The native app reads the dedicated service URL from the static `/app-switch/licensing.json` manifest. The standalone `/app-switch/activate/` document handles the Stripe return and displays a code for the Mac app to verify. The License Manager defaults to manual recovery through support. Set its recovery section’s `data-email-recovery` to `enabled` only after an end-to-end delivery check on the dedicated licensing service.

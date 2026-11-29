@@ -1,47 +1,47 @@
+import { AppWindow, GraduationCap, Rocket, SearchCode, Server, Smartphone, Sparkles, Terminal } from 'lucide-react'
+
 export const services = [
   {
+    icon: Terminal,
     title: 'Agent Harness Engineering',
     summary:
-      'I design and build the platform your engineers run coding agents on: one versioned set of skills, tools and guardrails, provisioned consistently across Claude Code, Codex, Cursor and more.',
+      'I build the shared setup behind your coding agents. An engineer can open a repository in Claude Code, Codex or Cursor and find the tools, instructions and review rules your team agreed on.',
     features: [
-      'Custom agents and sub-agents',
-      'Shared skill libraries and plugins',
-      'MCP servers and tool integrations',
-      'Risk-tiered permissions and approval gates',
-      'Token and context budgets by design',
+      'Versioned instructions and reusable agent skills',
+      'MCP connections to internal tools',
+      'Human approval for sensitive actions',
     ],
-    tags: ['Agent Harness', 'Claude Code', 'MCP', 'Guardrails'],
+    tags: ['Claude Code', 'Codex', 'Cursor', 'MCP'],
   },
   {
-    title: 'Agentic Workflows & Agent Loops',
+    icon: Sparkles,
+    title: 'AI Implementation',
     summary:
-      'Turn your delivery process into agent-first workflows: plan, build, test, review and ship loops that agents run and humans approve.',
+      'Bring a task your team repeats by hand. I work with you to build AI into the software you already use, then test the results against examples from your own workflow.',
     features: [
-      'Plan, implement, test and review loops',
-      'Lifecycle and release skills',
-      'Security and review skills',
-      'Human sign-off where it matters',
-      'Measured, repeatable results',
+      'A working prototype using representative inputs',
+      'Integration with your application and APIs',
+      'Quality checks and a route to human review',
     ],
-    tags: ['Agentic Workflow', 'Agent Loops', 'Automation', 'Delivery'],
+    tags: ['LLMs', 'APIs', 'Workflow automation'],
   },
   {
-    title: 'AI Training for Engineering Teams',
+    icon: GraduationCap,
+    title: 'AI Team Transformation Consulting',
     summary:
-      "I'll come in and train your team to work agent-first: hands-on sessions on the harness, the skills and the habits that make coding agents safe and fast.",
+      'I help engineering leads turn individual experiments with AI into a shared way of working. We start with one repository and coach the team through a real change, from planning to code review.',
     features: [
-      'On-site or remote team workshops',
-      'Hands-on agent workflow coaching',
-      'Onboarding for new developers',
-      'Guidance for product, BA and design teams',
-      'Playbooks your team keeps',
+      'A pilot workflow with a named owner',
+      'Hands-on workshops using your codebase',
+      'Onboarding guides your team can maintain',
     ],
-    tags: ['Training', 'Enablement', 'Workshops', 'Adoption'],
+    tags: ['Team training', 'Developer tooling', 'Code review'],
   },
   {
+    icon: AppWindow,
     title: 'Custom Web Application Development',
     summary:
-      'Designing and building modern, responsive web applications using React, Angular, JavaScript, APIs, and clean component architecture.',
+      'I build web applications around the work people need to do, from a customer booking flow to an internal operations dashboard. I design the interface and connect it to the systems behind it.',
     features: [
       'React and Angular frontends',
       'Responsive UI implementation',
@@ -52,6 +52,7 @@ export const services = [
     tags: ['React', 'Angular', 'JavaScript', 'Frontend'],
   },
   {
+    icon: Smartphone,
     title: 'iOS App Development',
     summary:
       'Building practical native iOS applications with clean SwiftUI interfaces, local storage, privacy-first flows, and App Store-ready structure.',
@@ -65,6 +66,7 @@ export const services = [
     tags: ['iOS', 'SwiftUI', 'Mobile Apps', 'Privacy'],
   },
   {
+    icon: Rocket,
     title: 'Product MVP Development',
     summary:
       'Helping turn an idea into a usable first version with clear scope, strong UX, clean engineering, and practical product decisions.',
@@ -78,19 +80,7 @@ export const services = [
     tags: ['MVP', 'Product', 'UX', 'Launch'],
   },
   {
-    title: 'AI & Automation Tools',
-    summary:
-      'Building AI-assisted workflows, local AI tools, automation systems, and productivity features that save time without making products feel complicated.',
-    features: [
-      'AI-assisted workflows',
-      'Prompt-driven tools',
-      'Local AI concepts',
-      'Automation scripts',
-      'Productivity features',
-    ],
-    tags: ['AI', 'Automation', 'LLMs', 'Workflow'],
-  },
-  {
+    icon: Server,
     title: 'Backend APIs & Cloud Integration',
     summary:
       'Creating and integrating backend APIs, authentication flows, cloud services, and reliable data handling for modern applications.',
@@ -104,6 +94,7 @@ export const services = [
     tags: ['APIs', 'AWS', 'Backend', 'Cloud'],
   },
   {
+    icon: SearchCode,
     title: 'Technical Consulting & Code Review',
     summary:
       'Reviewing existing applications, improving architecture, cleaning up frontend structure, and helping teams make better engineering decisions.',
@@ -122,21 +113,21 @@ export const processSteps = [
   {
     title: 'Understand the problem',
     description:
-      'Start with the real user problem, business goal, users, and practical constraints.',
+      'Walk me through the task as it happens today. We identify who does it, where it gets difficult, and what would count as an improvement.',
   },
   {
     title: 'Shape the solution',
     description:
-      'Define the core features, user flow, technical approach, and what should be built first.',
+      'Pick one workflow or product feature. We agree on its scope and the examples we will use to judge whether it works.',
   },
   {
-    title: 'Build cleanly',
+    title: 'Build and test together',
     description:
-      'Implement with maintainable components, thoughtful UX, reliable data flows, and clear engineering decisions.',
+      'Put a working version in front of the people who will use it. We test real cases and use what we learn to refine the workflow or interface.',
   },
   {
     title: 'Improve and launch',
     description:
-      'Polish the experience, fix edge cases, optimise performance, and prepare for release.',
+      'Prepare the release, document the decisions, and walk your team through operating and updating what we built.',
   },
 ]

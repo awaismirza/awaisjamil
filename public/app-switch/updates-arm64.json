@@ -1,0 +1,8 @@
+{
+  "version": "1.8",
+  "build": 12,
+  "architecture": "arm64",
+  "sha256": "3242911dad0fb2d72baaec527acfbaba2ecfda02b90fb41a7f2c91ee61875316",
+  "minimumSystemVersion": "13.0",
+  "download": "https://awaisjamil.com/app-switch/downloads/App-Switch-1.8-arm64.dmg"
+}

@@ -36,3 +36,7 @@ npm run build
 The app routes and layouts render these data sources automatically; do not duplicate navigation or page markup for a normal product addition.
 
 **Data-first rule:** add product, portfolio, and experience content to these data files rather than hard-coding it in pages, cards, layouts, or navigation components.
+
+## WordsCut distribution
+
+This repository holds the WordsCut product pages only. All application source, builds, signing, releases and installers live in the private `awaismirza/wordscut-app` repository. See [checkout/delivery options](docs/wordscut-commerce.md). Installers, app source and release drafts must never be added to this public website repo or its Pages output.

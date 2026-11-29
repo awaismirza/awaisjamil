@@ -1,5 +1,26 @@
 export const products = [
   {
+    title: 'App Switch',
+    slug: 'app-switch',
+    type: 'Native macOS app',
+    year: '2026',
+    summary: 'Give each side of your keyboard its own shortcuts to launch, focus or hide Mac apps.',
+    impact: 'Matches left and right modifier keys locally, with portable shortcut backups and per-app behaviour.',
+    stack: ['Swift', 'SwiftUI', 'AppKit', 'Core Graphics'],
+    href: '/app-switch',
+    reloadDocument: true,
+  },
+  {
+    title: 'PasteMango',
+    slug: 'pastemango',
+    type: 'Native macOS app',
+    year: '2026',
+    summary: 'Search and reuse the text and images you copy on your Mac, with local history, pins, and global shortcuts.',
+    impact: 'Built with SwiftUI and SwiftData, with a searchable menu-bar view and clipboard monitoring you can pause.',
+    stack: ['Swift', 'SwiftUI', 'SwiftData', 'macOS'],
+    href: '/products/pastemango',
+  },
+  {
     title: 'WFH Focus Pro',
     slug: 'wfhfocus',
     type: 'Native iOS app',
@@ -73,17 +94,18 @@ export const products = [
     href: '/products/freezerpal',
   },
   {
-    title: 'YusafCut',
-    slug: 'yusafcut',
+    title: 'WordsCut',
+    slug: 'wordscut',
+    icon: '/wordscut/icon.svg',
     type: 'macOS / Local AI tool',
     year: '2026',
-    status: 'In development',
+    status: 'Paid release coming soon',
     summary:
-      'A local AI video editing and transcription tool for creators using Apple Silicon.',
+      'Edit words. Shape video. A local transcript-based video editor and recorder for Apple Silicon Macs.',
     impact:
-      'Focused on privacy-first creator workflows, local transcription, pause detection, and avoiding unnecessary cloud processing.',
+      'Local transcription, transcript cuts, captions, zoom, framing, music, narration and flexible exports. Rebranded from YusafCut with compatible .scribe projects.',
     stack: ['macOS', 'Local AI', 'Transcription', 'Apple Silicon', 'Video Editing'],
-    href: '/products/yusafcut',
+    href: '/products/wordscut',
   },
   {
     title: 'Voice Alarm Pro',
