@@ -28,8 +28,13 @@ function pages(product) {
   const downloadLink = download?.label && download.url
     ? `<p class="mt-6"><a class="underline" href="${escape(download.url)}">${escape(download.label)}</a></p>`
     : ''
+  const closing = product.closing
+  const secondaryAction = closing?.secondaryAction
+  const closingSection = secondaryAction
+    ? `<section class="my-6"><h2 class="text-xl font-semibold">${escape(closing.title)}</h2><p class="mt-3">${escape(closing.sub)}</p><p class="mt-3"><a class="focus-ring underline" href="${escape(secondaryAction.href)}" rel="noreferrer">${escape(secondaryAction.label)}</a></p></section>`
+    : ''
   return [
-    { route: '', label: 'Overview', title: product.name, description: product.seoDescription, body: `<p class="mt-3">${escape(product.hero.sub)}</p>${downloadLink}` },
+    { route: '', label: 'Overview', title: product.name, description: product.seoDescription, body: `<p class="mt-3">${escape(product.hero.sub)}</p>${downloadLink}${closingSection}` },
     ...['privacy', 'terms'].map((route) => {
       const document = product[route]
       return {
