@@ -1,8 +1,8 @@
-import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin, Send } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { AnimateIn } from '../components/AnimateIn.jsx'
+import { ContactActions } from '../components/ContactActions.jsx'
 import { Footer } from '../components/Footer.jsx'
 import { Spotlight } from '../components/fx/Spotlight.jsx'
 import { PageHero } from '../components/PageHero.jsx'
@@ -75,146 +75,6 @@ function EmailCard() {
   )
 }
 
-function Field({ label, error, children, id }) {
-  return (
-    <div>
-      <label className="mb-2 block text-sm font-semibold text-ink" htmlFor={id}>
-        {label}
-      </label>
-      {children}
-      <AnimatePresence>
-        {error ? (
-          <motion.p
-            animate={{ opacity: 1, height: 'auto' }}
-            className="mt-1.5 text-sm text-coral"
-            exit={{ opacity: 0, height: 0 }}
-            id={`${id}-error`}
-            initial={{ opacity: 0, height: 0 }}
-          >
-            {error}
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-const inputClass =
-  'w-full rounded-2xl border bg-mist/60 px-4 py-3.5 text-base text-ink placeholder:text-slate/60 transition focus:bg-surface focus:outline-none focus:ring-4'
-
-// No backend: the form drafts an email in the visitor's own mail app.
-function MessageForm() {
-  const baseId = useId()
-  const [values, setValues] = useState({ name: '', email: '', message: '' })
-  const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
-
-  function update(field) {
-    return (event) => {
-      setValues((current) => ({ ...current, [field]: event.target.value }))
-      if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }))
-    }
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault()
-    const next = {}
-    if (!values.name.trim()) next.name = 'Please add your name.'
-    if (!/^\S+@\S+\.\S+$/.test(values.email)) next.email = 'Please add an email address I can reply to.'
-    if (values.message.trim().length < 10) next.message = 'Tell me a little more about the project.'
-    setErrors(next)
-    if (Object.keys(next).length) return
-
-    const subject = `Project enquiry from ${values.name.trim()}`
-    const body = `${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
-  }
-
-  const fieldClass = (field) =>
-    clsx(inputClass, errors[field] ? 'border-coral/60 focus:ring-coral/15' : 'border-line focus:border-accent focus:ring-accent/15')
-
-  return (
-    <form className="card relative overflow-hidden p-6 md:p-10" noValidate onSubmit={handleSubmit}>
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-violet/15 blur-3xl" />
-      <h2 className="relative font-display text-3xl font-semibold tracking-tight">Send a message</h2>
-      <p className="relative mt-2 text-sm leading-6 text-slate">
-        This drafts an email in your mail app — nothing is stored on this site. You can also reach me on{' '}
-        <a className="font-semibold text-accent-ink hover:underline" href={contact.links.linkedin} rel="noreferrer" target="_blank">
-          LinkedIn
-        </a>
-        .
-      </p>
-
-      <div className="relative mt-8 grid gap-5 sm:grid-cols-2">
-        <Field error={errors.name} id={`${baseId}-name`} label="Name">
-          <input
-            aria-describedby={errors.name ? `${baseId}-name-error` : undefined}
-            aria-invalid={Boolean(errors.name)}
-            autoComplete="name"
-            className={fieldClass('name')}
-            id={`${baseId}-name`}
-            onChange={update('name')}
-            placeholder="Your name"
-            type="text"
-            value={values.name}
-          />
-        </Field>
-        <Field error={errors.email} id={`${baseId}-email`} label="Email">
-          <input
-            aria-describedby={errors.email ? `${baseId}-email-error` : undefined}
-            aria-invalid={Boolean(errors.email)}
-            autoComplete="email"
-            className={fieldClass('email')}
-            id={`${baseId}-email`}
-            inputMode="email"
-            onChange={update('email')}
-            placeholder="you@company.com"
-            type="email"
-            value={values.email}
-          />
-        </Field>
-        <div className="sm:col-span-2">
-          <Field error={errors.message} id={`${baseId}-message`} label="Project details">
-            <textarea
-              aria-describedby={errors.message ? `${baseId}-message-error` : undefined}
-              aria-invalid={Boolean(errors.message)}
-              className={clsx(fieldClass('message'), 'resize-none')}
-              id={`${baseId}-message`}
-              onChange={update('message')}
-              placeholder="What are you building, and where could I help?"
-              rows={6}
-              value={values.message}
-            />
-          </Field>
-        </div>
-      </div>
-
-      <button
-        className="focus-ring group relative mt-8 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-ink text-sm font-semibold text-canvas transition hover:shadow-glow"
-        type="submit"
-      >
-        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-        <span className="relative">Draft email</span>
-        <Send className="relative transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1" size={16} />
-      </button>
-
-      <AnimatePresence>
-        {sent ? (
-          <motion.p
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-4 flex items-center gap-2 text-sm text-accent-ink"
-            initial={{ opacity: 0, y: 8 }}
-            role="status"
-          >
-            <Check size={15} /> Your mail app should open with the message ready to send.
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
-    </form>
-  )
-}
-
 export function ContactPage() {
   const time = useLocalTime(contact.timeZone)
 
@@ -227,14 +87,17 @@ export function ContactPage() {
       />
 
       <PageHero
-        description="Whether it is a web application, iOS app, AI workflow, or product idea, I'm happy to connect and discuss how to approach it."
+        description="Tell me what you’re working on. If you’d like a call back, include your number and a good time to reach you."
         label="Contact"
-        title="Let's talk about software, products, apps, or automation."
-      />
+        title="Let’s talk about your project."
+        highlight="your project."
+      >
+        <ContactActions />
+      </PageHero>
 
       <section className="pb-28">
-        <div className="section-shell grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <AnimateIn className="grid content-start gap-4">
+        <div className="section-shell">
+          <AnimateIn className="grid gap-4 md:grid-cols-2">
             <EmailCard />
 
             <Spotlight className="p-6">
@@ -278,10 +141,6 @@ export function ContactPage() {
                 Download resume <ArrowUpRight size={14} />
               </a>
             </Spotlight>
-          </AnimateIn>
-
-          <AnimateIn delay={0.12}>
-            <MessageForm />
           </AnimateIn>
         </div>
       </section>

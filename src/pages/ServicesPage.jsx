@@ -1,7 +1,6 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
-import { Button } from '../components/Button.jsx'
-import { site } from '../data/site.js'
+import { ContactActions } from '../components/ContactActions.jsx'
 import { CTASection } from '../components/CTASection.jsx'
 import { Footer } from '../components/Footer.jsx'
 import { Marquee } from '../components/fx/Marquee.jsx'
@@ -61,13 +60,12 @@ export function ServicesPage() {
       />
 
       <PageHero
-        description="I build agent harnesses for engineering teams, integrate AI into existing software, and coach the people who will use it. I also design and ship web and iOS apps, from the first prototype to a polished release."
+        description="I build the tools and reusable skills that let a team’s coding agents follow its engineering practices. I help teams put AI to work in existing software and design and ship custom web and iOS apps."
         label="Services"
-        title="AI consulting and software development for practical products."
-        highlight="practical products."
+        title="AI consulting, agent harnesses and skills for engineering teams."
+        highlight="skills for engineering teams."
       >
-        <Button href={`mailto:${site.email}?subject=${encodeURIComponent(site.consulting.emailSubject)}`}>Email me</Button>
-        {site.phone && <Button href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} variant="secondary">Call {site.phone}</Button>}
+        <ContactActions />
       </PageHero>
 
       <section className="pb-24">
