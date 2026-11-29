@@ -95,7 +95,7 @@ The standard overview renderer reads these optional sections when present:
 | `features` | Feature cards, each with a `lucide-react` icon, title, and accurate description |
 | `howItWorks` | Three-step explainer |
 | `pricing` | Plan names, prices, features, notes, and one highlighted plan |
-| `closing` | Final CTA copy |
+| `closing` | Final CTA copy with `title` and `sub`. Set `secondaryAction` with `href`, `label`, and an optional Lucide `icon` to add a link after the download button. For `directPages`, the overview text fallback also shows the closing copy and secondary link. |
 | `timerShowcase` or `recordingShowcase` | Optional hero animation supported by `ProductOverviewPage` |
 | `directPages` | Set to `true` when a product needs direct GitHub Pages URLs without the 404 redirect. The Vite build writes a directory index for each product route with a text fallback from the same product data. |
 

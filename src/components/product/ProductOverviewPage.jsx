@@ -540,6 +540,9 @@ function Pricing({ pricing }) {
 }
 
 function Closing({ site, isDark }) {
+  const { title, sub, secondaryAction } = site.closing
+  const SecondaryIcon = secondaryAction?.icon
+
   return (
     <section className="py-24 sm:py-32">
       <div className="section-shell">
@@ -554,12 +557,22 @@ function Closing({ site, isDark }) {
             src={(isDark && site.iconDark) || site.icon}
           />
           <h2 className="mx-auto mt-8 max-w-2xl text-balance font-display text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-6xl">
-            {site.closing.title}
+            {title}
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate">{site.closing.sub}</p>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate">{sub}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <DownloadButton site={site} size="lg" />
             {site.androidDownload ? <DownloadButton platform="android" site={site} size="lg" /> : null}
+            {secondaryAction ? (
+              <a
+                className="focus-ring inline-flex h-14 items-center justify-center gap-2 rounded-full border border-line bg-surface/70 px-7 text-base font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-mist"
+                href={secondaryAction.href}
+                rel="noreferrer"
+              >
+                {SecondaryIcon ? <SecondaryIcon aria-hidden="true" size={18} /> : null}
+                {secondaryAction.label}
+              </a>
+            ) : null}
           </div>
         </AnimateIn>
       </div>

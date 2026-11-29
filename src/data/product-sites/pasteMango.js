@@ -1,4 +1,4 @@
-import { ClipboardList, Keyboard, Search, ShieldCheck } from 'lucide-react'
+import { ClipboardList, Coffee, Keyboard, Search, ShieldCheck } from 'lucide-react'
 
 const supportEmail = 'support@awaisjamil.com'
 const releaseVersion = '1.1.5'
@@ -25,7 +25,7 @@ export const pasteMango = {
   facts: [
     { label: 'Platform', value: 'macOS 14 or later' },
     { label: 'Storage', value: 'On this Mac' },
-    { label: 'Price', value: 'Free' },
+    { label: 'Price', value: 'Free forever' },
   ],
 
   hero: {
@@ -51,6 +51,16 @@ export const pasteMango = {
     { icon: Keyboard, title: 'Reach history from another app', description: 'Use the menu bar or a configurable shortcut to open PasteMango, search clips, or pin the latest item.' },
     { icon: ShieldCheck, title: 'Keep your clips on your Mac', description: 'PasteMango stores your clipboard history and settings locally. You can pause capture or clear your saved history in Settings.' },
   ],
+
+  closing: {
+    title: 'Free forever',
+    sub: 'PasteMango for Mac includes every feature and access to your full local clipboard history. If you’d like to support development, you can buy me a coffee.',
+    secondaryAction: {
+      href: 'https://buymeacoffee.com/awaismirza',
+      label: 'Buy Me a Coffee',
+      icon: Coffee,
+    },
+  },
 
   support: {
     email: supportEmail,
