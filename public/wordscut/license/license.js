@@ -1,6 +1,6 @@
 const requestOptions = { cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' }
 const statuses = {
-  active: 'Active. To unlock this Mac, open WordsCut Settings → WordsCut plan and enter your activation code.',
+  active: 'Active. To unlock this Mac, choose Upgrade beside Export in WordsCut and enter your activation code.',
   refunded: 'Refunded. This purchase no longer unlocks Pro. Contact support if this looks incorrect.',
   unknown: 'We could not verify this code. Check the original checkout confirmation. For a recent purchase, wait a moment and try again.',
 }

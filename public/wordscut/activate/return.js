@@ -14,7 +14,7 @@ if (session && validCode.test(session)) {
     const feedback = document.getElementById('feedback')
     try {
       await navigator.clipboard.writeText(input.value)
-      feedback.textContent = 'Code copied. Paste it into WordsCut Settings.'
+      feedback.textContent = 'Code copied. Open Upgrade beside Export in WordsCut to activate.'
     } catch {
       input.focus()
       input.select()
