@@ -1,15 +1,16 @@
 import { Cpu, FileVideo, GitBranch, Scissors, ShieldCheck, Type } from 'lucide-react'
 
-const checkoutUrl = import.meta.env?.VITE_WORDSCUT_CHECKOUT_URL?.trim()
+const checkoutUrl = (import.meta.env?.VITE_WORDSCUT_CHECKOUT_URL ?? globalThis.process?.env?.VITE_WORDSCUT_CHECKOUT_URL)?.trim()
 if (checkoutUrl) {
   const checkout = new URL(checkoutUrl)
-  if (checkout.protocol !== 'https:' || checkout.username || checkout.password) {
+  if (checkout.protocol !== 'https:' || checkout.hostname !== 'buy.stripe.com' || checkout.pathname.startsWith('/test_') || checkout.username || checkout.password) {
     throw new Error('WordsCut checkout must be a public HTTPS checkout URL, never a secret key.')
   }
 }
 
 export const wordsCut = {
   slug: 'wordscut',
+  directPages: true,
   aliases: ['yusafcut'],
   name: 'WordsCut',
   category: 'Local AI video editor for macOS',
@@ -23,14 +24,14 @@ export const wordsCut = {
   accentDark: '#3644B8',
   accentSoft: 'rgba(79, 94, 232, 0.12)',
   download: checkoutUrl
-    ? { kind: 'website', url: checkoutUrl, label: 'Buy WordsCut for Mac', compactLabel: 'Buy WordsCut' }
+    ? { kind: 'website', url: '/wordscut/downloads/WordsCut_1.30.0_aarch64.dmg', label: 'Download WordsCut for Mac', compactLabel: 'Download' }
     : { kind: 'website', url: 'mailto:support@awaisjamil.com?subject=WordsCut%20paid%20release', label: 'Ask about the paid release', compactLabel: 'Contact' },
 
   facts: [
     { label: 'Platform', value: 'macOS 13+ · Apple Silicon' },
-    { label: 'Availability', value: checkoutUrl ? 'Paid download' : 'Paid release in preparation' },
+    { label: 'Availability', value: checkoutUrl ? 'Free editor · one-time Pro upgrade' : 'Paid release in preparation' },
     { label: 'Data', value: 'Local-first · No telemetry' },
-    { label: 'Latest Mac build', value: '1.0.0' },
+    { label: 'Latest Mac build', value: checkoutUrl ? '1.30.0' : '1.0.0' },
   ],
 
   hero: {
@@ -38,13 +39,13 @@ export const wordsCut = {
     headline: 'Edit words.',
     headlineAccent: 'Shape video.',
     sub: 'A local-first desktop editor for cutting talking-head videos, podcasts, interviews, courses, and creator clips by editing their transcript. Delete a word and the matching video disappears — everything runs on your Mac.',
-    ctas: [{ label: 'Purchase and release questions', href: '/products/wordscut/support' }],
+    ctas: [...(checkoutUrl ? [{ label: 'Buy lifetime Pro', href: checkoutUrl }] : []), { label: 'Purchase and release questions', href: '/products/wordscut/support' }],
     badges: ['Local transcription', 'Apple Silicon · macOS 13+', checkoutUrl ? 'Paid Mac app' : 'Paid release coming soon'],
   },
 
   closing: {
     title: 'Cut your next video by editing words.',
-    sub: 'WordsCut is the new name for YusafCut. Existing .scribe projects remain compatible. Purchase details and customer download delivery will be available here when checkout is ready.',
+    sub: checkoutUrl ? 'Open Upgrade beside Export to see your plan or start a 15-day Pro trial. Buy lifetime Pro for US$49.99 or A$49.99 in Australia.' : 'WordsCut is the new name for YusafCut. Existing .scribe projects remain compatible. Purchase details and customer download delivery will be available here when checkout is ready.',
   },
 
   screenshotFormat: 'desktop',
@@ -78,32 +79,41 @@ export const wordsCut = {
   support: {
     email: 'support@awaisjamil.com',
     intro:
-      'WordsCut is open source — bug reports and feature requests are best raised on GitHub, or reach out by email.',
+      'Contact support for installation, transcription, purchases or project recovery.',
     links: [
       { label: 'Purchase and release information', href: '/products/wordscut' },
+      ...(checkoutUrl ? [{ label: 'Recover a direct purchase', href: '/wordscut/license/' }] : []),
       { label: 'Licence information', href: '/products/wordscut/terms' },
     ],
     faqs: [
       {
+        q: 'Where do I get transcription models in the new editor?',
+        a: 'Choose Download transcription models on the welcome screen. Each model shows its size. Choose Download, then select the installed model to use it by default. You can change this later in Settings under Transcription models.',
+      },
+      {
+        q: 'How do upgrades work in the new editor?',
+        a: 'Choose Upgrade beside Export to see your plan and Pro features. The direct download uses Stripe and an activation code. The Mac App Store edition uses your Apple Account for purchases and restoration.',
+      },
+      {
         q: 'Does WordsCut upload my videos anywhere?',
-        a: 'No. Media, transcripts, models, and project files all stay on your Mac. Network access is limited to model downloads and, once enabled, release update metadata.',
+        a: 'No. Media, transcripts, models, and project files all stay on your Mac. Downloading a Whisper model connects to Hugging Face. The direct edition also connects for checkout, licensing and updates. The Store edition uses Apple for purchases and restoration.',
       },
       {
         q: 'What do I need to run it?',
-        a: 'An Apple Silicon Mac running macOS 13 Ventura or later. Intel Macs are not supported. The Mac build has been signed and notarized. A paid release is being prepared; contact support for availability and installation questions.',
+        a: 'WordsCut requires an Apple Silicon Mac running macOS 13 Ventura or later. Contact support for installation help.',
       },
-      { q: 'Is WordsCut available in the Mac App Store?', a: 'Not yet. A separate store build is being prepared; sandbox, persistent file access, capture and licensing checks remain open.' },
+      { q: 'Is WordsCut available in the Mac App Store?', a: 'The Mac App Store edition is in preparation. Its release date depends on App Review.' },
       { q: 'What happened to YusafCut?', a: 'YusafCut is now WordsCut. Existing .scribe projects stay compatible. The old product URLs redirect here.' },
       {
         q: 'Will WordsCut be a paid product?',
-        a: 'Yes. A paid release is being prepared. Pricing, purchase terms and customer delivery will be shown before checkout opens. Existing recipients of the earlier AGPL-licensed 1.0.0 release retain their licence rights; contact support for the matching source files.',
+        a: 'The new editor has a free plan and an optional 15-day Pro trial. Lifetime Pro costs US$49.99 in the US or A$49.99 in Australia. Existing recipients of the earlier AGPL-licensed 1.0.0 release retain their licence rights and can request matching source files from support.',
       },
     ],
   },
 
   privacy: {
     title: 'Privacy Policy',
-    lastUpdated: '22 October 2026',
+    lastUpdated: '29 November 2026',
     seoDescription:
       'WordsCut privacy: local-first video editing with no uploads, no telemetry, and no analytics.',
     summary:
@@ -112,13 +122,13 @@ export const wordsCut = {
       {
         heading: 'Local-first by design',
         blocks: [
-          { p: 'WordsCut runs entirely on your Mac:' },
+          { p: 'WordsCut edits and transcribes on your Mac.' },
           {
             ul: [
               'Your media is not uploaded.',
               'Generated transcripts stay on your machine.',
               'There is no telemetry, analytics, or remote crash reporting.',
-              'Network access is limited to model downloads and, once enabled, release update metadata.',
+              'Downloading a Whisper model connects to Hugging Face. The direct edition also connects for checkout, licensing and updates. The Store edition uses Apple for purchases and restoration.',
             ],
           },
         ],
@@ -131,6 +141,7 @@ export const wordsCut = {
           },
         ],
       },
+      { heading: 'Purchases and recovery', blocks: [{ p: 'For the direct edition, Stripe processes payment. The Cloudflare licensing service uses purchase records and an identifier derived from the checkout email to validate access and process recovery requests. Resend delivers activation and recovery messages to the purchase email. Apple processes Store edition purchases. These services do not receive your videos or transcripts from WordsCut.' }] },
       { heading: 'Permissions and network requests', blocks: [{ p: 'macOS requests screen recording, camera or microphone access when needed. Model downloads and release links connect to third-party services. Optional agent connections are off by default. This product page uses the same hosting and external resources as awaisjamil.com; visiting a link sends ordinary connection information to its provider.' }] },
       {
         heading: 'Security reporting',
@@ -153,10 +164,10 @@ export const wordsCut = {
 
   terms: {
     title: 'Terms & Conditions',
-    lastUpdated: '22 October 2026',
+    lastUpdated: '29 November 2026',
     seoDescription: 'WordsCut release and purchase information, earlier-version licence rights, and support.',
     summary:
-      'WordsCut is preparing a paid release. Checkout, pricing and purchase terms are not yet available. The earlier 1.0.0 release remains subject to its existing licence.',
+      'WordsCut offers local video editing. The earlier 1.0.0 release remains subject to its existing licence.',
     sections: [
       {
         heading: 'Earlier release licence',
@@ -170,7 +181,7 @@ export const wordsCut = {
         heading: 'Purchase availability',
         blocks: [
           {
-            p: 'The paid launch is in preparation. No price, subscription, refund policy, or proprietary licence is being offered by this page yet. Purchase terms and delivery details must be shown before payment. Keep backups of your source media and projects.',
+            p: 'The lifetime Pro upgrade is a one-time purchase. The US price is US$49.99 and the Australian price is A$49.99. The checkout or Apple purchase sheet shows the amount before you confirm. A 15-day trial starts when you choose it and ends automatically. Your projects remain accessible on the Free plan.',
           },
         ],
       },
