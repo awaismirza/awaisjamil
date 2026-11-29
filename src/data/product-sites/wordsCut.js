@@ -40,10 +40,11 @@ export const wordsCut = {
     headlineAccent: 'Shape video.',
     sub: 'A local-first desktop editor for cutting talking-head videos, podcasts, interviews, courses, and creator clips by editing their transcript. Delete a word and the matching video disappears — everything runs on your Mac.',
     ctas: [...(checkoutUrl ? [{ label: 'Buy lifetime Pro', href: checkoutUrl }] : []), { label: 'Purchase and release questions', href: '/products/wordscut/support' }],
-    badges: ['Local transcription', 'Apple Silicon · macOS 13+', checkoutUrl ? 'Paid Mac app' : 'Paid release coming soon'],
+    badges: ['Local transcription', 'Apple Silicon · macOS 13+', checkoutUrl ? 'Free download · lifetime Pro available' : 'Paid release coming soon'],
   },
 
   closing: {
+    ...(checkoutUrl ? { secondaryAction: { label: 'Buy lifetime Pro', href: checkoutUrl } } : {}),
     title: 'Cut your next video by editing words.',
     sub: checkoutUrl ? 'Open Upgrade beside Export to see your plan or start a 15-day Pro trial. Buy lifetime Pro for US$49.99 or A$49.99 in Australia.' : 'WordsCut is the new name for YusafCut. Existing .scribe projects remain compatible. Purchase details and customer download delivery will be available here when checkout is ready.',
   },
@@ -92,7 +93,7 @@ export const wordsCut = {
       },
       {
         q: 'How do upgrades work in the new editor?',
-        a: 'Choose Upgrade beside Export to see your plan and Pro features. The direct download uses Stripe and an activation code. The Mac App Store edition uses your Apple Account for purchases and restoration.',
+        a: 'Choose Upgrade beside Export to see your plan and Pro features. The website edition uses Stripe. After checkout, paste the activation code into the app and choose Activate Pro. A copy also goes to your checkout email. Check your spam folder if it does not appear.',
       },
       {
         q: 'Does WordsCut upload my videos anywhere?',
@@ -102,10 +103,10 @@ export const wordsCut = {
         q: 'What do I need to run it?',
         a: 'WordsCut requires an Apple Silicon Mac running macOS 13 Ventura or later. Contact support for installation help.',
       },
-      { q: 'Is WordsCut available in the Mac App Store?', a: 'The Mac App Store edition is in preparation. Its release date depends on App Review.' },
+      { q: 'Is WordsCut available in the Mac App Store?', a: 'WordsCut is distributed through this product website. A Mac App Store release date has not been scheduled.' },
       { q: 'What happened to YusafCut?', a: 'YusafCut is now WordsCut. Existing .scribe projects stay compatible. The old product URLs redirect here.' },
       {
-        q: 'Will WordsCut be a paid product?',
+        q: 'How much does WordsCut cost?',
         a: 'The new editor has a free plan and an optional 15-day Pro trial. Lifetime Pro costs US$49.99 in the US or A$49.99 in Australia. Existing recipients of the earlier AGPL-licensed 1.0.0 release retain their licence rights and can request matching source files from support.',
       },
     ],
@@ -170,6 +171,10 @@ export const wordsCut = {
       'WordsCut offers local video editing. The earlier 1.0.0 release remains subject to its existing licence.',
     sections: [
       {
+        heading: 'Corresponding source',
+        blocks: [{ p: 'For the application and dependency sources matching your WordsCut download, email [support@awaisjamil.com](mailto:support@awaisjamil.com?subject=WordsCut%20source%20request) with the version shown in About WordsCut. The matching archives are available at no additional charge.' }],
+      },
+      {
         heading: 'Earlier release licence',
         blocks: [
           {
@@ -181,7 +186,7 @@ export const wordsCut = {
         heading: 'Purchase availability',
         blocks: [
           {
-            p: 'The lifetime Pro upgrade is a one-time purchase. The US price is US$49.99 and the Australian price is A$49.99. The checkout or Apple purchase sheet shows the amount before you confirm. A 15-day trial starts when you choose it and ends automatically. Your projects remain accessible on the Free plan.',
+            p: 'The lifetime Pro upgrade is a one-time purchase. The US price is US$49.99 and the Australian price is A$49.99. Stripe shows the total before you confirm payment. A 15-day trial starts when you choose it and ends automatically. Your projects remain accessible on the Free plan.',
           },
         ],
       },

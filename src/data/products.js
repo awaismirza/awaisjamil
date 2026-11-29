@@ -99,7 +99,7 @@ export const products = [
     icon: '/wordscut/icon.svg',
     type: 'macOS / Local AI tool',
     year: '2026',
-    status: 'Paid release coming soon',
+    status: 'Apple Silicon Mac app',
     summary:
       'Edit words. Shape video. A local transcript-based video editor and recorder for Apple Silicon Macs.',
     impact:
