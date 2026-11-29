@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://wordscut-commerce-sandbox.app-switch-commerce-worker.workers.dev; base-uri 'none'; form-action 'none'">
+  <title>License Manager · WordsCut sandbox</title>
+  <link rel="icon" href="/wordscut/icon.svg">
+  <link rel="stylesheet" href="/wordscut/commerce.css">
+  <script src="/wordscut/license/license.js" defer></script>
+</head>
+<body data-environment="sandbox" data-manifest="/wordscut/sandbox/licensing.json"><main>
+  <a class="brand" href="/products/wordscut"><img src="/wordscut/icon.svg" alt="" width="36" height="36">WordsCut sandbox</a>
+    <h1>Manage your license</h1>
+    <p class="intro">Check an WordsCut Pro purchase or recover the code you need to activate WordsCut on your Mac.</p>
+    <noscript><p>Enable JavaScript to use these forms, or contact WordsCut support below.</p></noscript>
+    <section aria-labelledby="check-title">
+      <h2 id="check-title">Check license status</h2>
+      <form id="status-form" method="post" autocomplete="off">
+        <label for="code">Activation code</label>
+        <input id="code" type="password" required minlength="24" maxlength="208" pattern="cs_test_[A-Za-z0-9]{16,200}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="code-help" placeholder="cs_test_…">
+        <p id="code-help" class="hint">Use the code from your checkout confirmation.</p>
+        <button type="submit" disabled>Check status</button>
+        <p role="status" class="result"></p>
+      </form>
+    </section>
+    <section id="recovery" data-email-recovery="disabled" aria-labelledby="recover-title">
+      <h2 id="recover-title">Recover your activation code</h2>
+      <p id="manual-recovery">Automatic recovery emails are currently unavailable. <a href="mailto:license@awaisjamil.com?subject=WordsCut%20license%20recovery">Email WordsCut support</a> from your checkout address with the purchase date. Support will verify the purchase manually. Keep card details and activation codes out of your message.</p>
+      <form id="recovery-form" method="post" autocomplete="off" hidden>
+        <p>Enter the email you used at checkout. For an active purchase, we’ll send its code to that address.</p>
+        <label for="email">Checkout email</label>
+        <input id="email" type="email" required maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="submit" disabled>Request recovery email</button>
+        <p role="status" class="result"></p>
+      </form>
+    </section>
+  <footer><a href="/products/wordscut/support">Support</a><a href="/products/wordscut/privacy">Privacy</a></footer>
+</main></body>
+</html>
