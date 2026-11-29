@@ -1,3 +1,4 @@
+import release from '../../../public/wordscut/updates-arm64.json' with { type: 'json' }
 import { Cpu, FileVideo, GitBranch, Scissors, ShieldCheck, Type } from 'lucide-react'
 
 const checkoutUrl = (import.meta.env?.VITE_WORDSCUT_CHECKOUT_URL ?? globalThis.process?.env?.VITE_WORDSCUT_CHECKOUT_URL)?.trim()
@@ -6,6 +7,12 @@ if (checkoutUrl) {
   if (checkout.protocol !== 'https:' || checkout.hostname !== 'buy.stripe.com' || checkout.pathname.startsWith('/test_') || checkout.username || checkout.password) {
     throw new Error('WordsCut checkout must be a public HTTPS checkout URL, never a secret key.')
   }
+}
+
+const installer = `/wordscut/downloads/WordsCut_${release.version}_aarch64.dmg`
+if (!/^\d+\.\d+\.\d+$/.test(release.version) || release.architecture !== 'arm64' ||
+    release.download !== `https://awaisjamil.com${installer}`) {
+  throw new Error('Invalid WordsCut public update feed')
 }
 
 export const wordsCut = {
@@ -23,13 +30,13 @@ export const wordsCut = {
   accentOnDark: '#9AA8FF',
   accentDark: '#3644B8',
   accentSoft: 'rgba(79, 94, 232, 0.12)',
-  download: { kind: 'website', url: '/wordscut/downloads/WordsCut_1.30.0_aarch64.dmg', label: 'Download WordsCut for Mac', compactLabel: 'Download' },
+  download: { kind: 'website', url: installer, label: 'Download WordsCut for Mac', compactLabel: 'Download' },
 
   facts: [
     { label: 'Platform', value: 'macOS 13+ · Apple Silicon' },
     { label: 'Availability', value: checkoutUrl ? 'Free editor · one-time Pro upgrade' : 'Free editor · 15-day Pro trial' },
     { label: 'Data', value: 'Local-first · No telemetry' },
-    { label: 'Latest Mac build', value: '1.30.0' },
+    { label: 'Latest Mac build', value: release.version },
   ],
 
   hero: {
