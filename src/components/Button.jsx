@@ -13,7 +13,7 @@ const styles = {
 }
 
 export function Button({ children, href, variant = 'primary', className, magnetic = true, icon = true, ...props }) {
-  const isExternal = href?.startsWith('http') || href?.startsWith('mailto:') || href?.startsWith('tel:')
+  const isExternal = href?.startsWith('http') || href?.startsWith('mailto:') || href?.startsWith('tel:') || href?.startsWith('sms:')
   const classes = clsx(
     'focus-ring group/btn relative inline-flex h-12 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-sm font-semibold transition-all duration-300',
     styles[variant],
