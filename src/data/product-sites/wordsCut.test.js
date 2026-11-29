@@ -50,6 +50,9 @@ test('WordsCut portfolio card metadata registers the master icon', () => {
   const card = products.find((p) => p.slug === 'wordscut')
   assert.ok(card, 'wordscut card exists in products.js')
   assert.equal(card.icon, '/wordscut/icon.svg')
+  assert.equal(card.href, 'https://www.wordscut.com/')
+  assert.ok(wordsCut.hero.ctas.some(({ href }) => href === card.href))
+  assert.equal(wordsCut.closing.secondaryAction.href, card.href)
 })
 
 test('WordsCut social preview artwork exists and has valid dimensions', () => {

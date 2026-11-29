@@ -38,12 +38,12 @@ export const wordsCut = {
     headlineAccent: 'Shape video.',
     sub: 'A local-first desktop editor for cutting talking-head videos, podcasts, interviews, courses, and creator clips by editing their transcript. Delete a word and the matching video disappears — everything runs on your Mac.',
     ctaNote: checkoutUrl ? undefined : 'Lifetime purchases are temporarily paused. The free editor and 15-day Pro trial are available.',
-    ctas: [...(checkoutUrl ? [{ label: 'Buy lifetime Pro', href: checkoutUrl }] : []), { label: 'Purchase and release questions', href: '/products/wordscut/support' }],
+    ctas: [{ label: 'Visit the WordsCut website', href: 'https://www.wordscut.com/', external: true }, ...(checkoutUrl ? [{ label: 'Buy lifetime Pro', href: checkoutUrl }] : []), { label: 'Purchase and release questions', href: '/products/wordscut/support' }],
     badges: ['Local transcription', 'Apple Silicon · macOS 13+', 'Free download · 15-day Pro trial'],
   },
 
   closing: {
-    ...(checkoutUrl ? { secondaryAction: { label: 'Buy lifetime Pro', href: checkoutUrl } } : {}),
+    secondaryAction: { label: 'Visit the WordsCut website', href: 'https://www.wordscut.com/' },
     title: 'Cut your next video by editing words.',
     sub: checkoutUrl ? 'Open Upgrade beside Export to see your plan or start a 15-day Pro trial. Buy lifetime Pro for US$49.99 or A$49.99 in Australia.' : 'Download the free Mac editor. Choose Upgrade beside Export to start an optional 15-day Pro trial. Lifetime purchases are temporarily paused.',
   },
