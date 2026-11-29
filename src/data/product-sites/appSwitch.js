@@ -22,7 +22,7 @@ export const appSwitch = {
   accentSoft: 'rgba(71, 99, 202, 0.12)',
   download: {
     kind: 'website',
-    url: '/app-switch/downloads/App-Switch-1.6-arm64.dmg',
+    url: '/app-switch/downloads/App-Switch-1.7-arm64.dmg',
     label: 'Download and try free',
     compactLabel: 'Download and try free',
   },
@@ -31,7 +31,7 @@ export const appSwitch = {
     headline: 'Left ⌘ for Calendar.',
     headlineAccent: 'Right ⌘ for Notes.',
     sub: `Give each side of your keyboard its own app shortcuts. Try unlimited shortcuts free for 15 days, then keep three free. ${checkout ? 'Unlock Unlimited for a one-time US$4.99 (A$4.99 in Australia).' : 'Unlimited will cost US$4.99 once (A$4.99 in Australia). Paid upgrades are coming soon.'}`,
-    ctaNote: 'Version 1.6 · Apple silicon · macOS 13 or later. Signed by Awais Jamil and notarized by Apple.',
+    ctaNote: 'Version 1.7 · Apple silicon · macOS 13 or later. Signed by Awais Jamil and notarized by Apple.',
     heroShot: '/app-switch/editor.png',
     heroShotAlt: 'App Switch shortcut editor with Right Command and K assigned to Notes',
   },
@@ -47,7 +47,8 @@ export const appSwitch = {
   features: [
     { icon: Keyboard, title: 'Use either side', description: 'Assign left and right Command, Option, Shift or Control independently. Tap a modifier on its own or pair it with a character key.' },
     { icon: PanelsTopLeft, title: 'Bring an app forward', description: 'Launch a closed app, focus a running app, or tap again to hide it. Choose running-only mode to leave the keypress alone when the app is closed.' },
-    { icon: PanelsTopLeft, title: 'Snap and restore windows', description: 'Enable Window Shortcuts to arrange windows in halves, thirds or corners. Edit the default keys and use Restore to return a window to its original size and position.' },
+    { icon: PanelsTopLeft, title: 'Snap and restore windows', description: 'Enable Windows Snapping to arrange windows in halves, thirds or corners. Edit the default keys and use Restore to return a window to its original size and position.' },
+    { icon: PanelsTopLeft, title: 'Pick a window', description: 'Choose Edit beside an app shortcut and select Show window picker. Press the shortcut while the app is in front, then click a window or use the arrows and Return.' },
     { icon: ArchiveRestore, title: 'Take your shortcuts along', description: 'Export your assignments as a JSON file. On another Mac, restore the whole library or merge it and review conflicts individually.' },
   ],
   pricing: {
@@ -79,6 +80,7 @@ export const appSwitch = {
     summary: 'App Switch matches shortcuts on your Mac. Checkout and purchase activation use online services.',
     sections: [
       { heading: 'Keyboard access', blocks: [{ p: 'Accessibility permission lets App Switch recognise global shortcuts and bring the chosen app forward. Keyboard events are matched in memory. App Switch does not record typed text or transmit keyboard events.' }] },
+      { heading: 'Window previews', blocks: [{ p: 'If you enable window previews, Screen Recording permission allows App Switch to capture thumbnails of the selected app’s windows. Thumbnails stay in memory on your Mac while the picker is open. You can choose windows by title without allowing capture.' }] },
       { heading: 'Your shortcut library', blocks: [{ p: 'App Switch stores application identifiers, names, paths, assigned keys and chosen behaviours locally. The app keeps an undo copy before a restore or merge. Exporting creates a JSON file at the location you choose. If you share a backup, its recipient can see the assignments and application paths.' }] },
       { heading: 'Downloads, purchases and activation', blocks: [{ p: 'The download host and purchase activation service receive ordinary connection information, including your IP address. The app stores the trial start in local preferences and a verified activation code in your login Keychain. When activating or periodically rechecking a purchase, the app sends the checkout code to the licensing service. The License Manager sends the code you submit to check its status. For email recovery it sends the checkout email you provide. An active purchase can be recovered only through its original purchase address. Shortcut assignments, keyboard events and device identifiers are excluded from these requests.' }, { p: 'Stripe processes the payment and receives the checkout information you provide, including your email and payment details. The developer can use transaction details to verify purchases, handle refunds and resolve support requests. [Stripe Privacy Policy](https://stripe.com/privacy)' }] },
       { heading: 'Your choices and questions', blocks: [{ p: 'You can remove individual assignments, delete exported backups and revoke Accessibility permission in System Settings. If you contact support, the developer receives your email and the details you choose to share. To request access or deletion of purchase or support data, contact support. Some transaction information may need to be retained for accounting or legal purposes.' }, { p: contact }] },

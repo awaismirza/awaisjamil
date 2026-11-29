@@ -1,8 +1,8 @@
 {
-  "version": "1.6",
-  "build": 9,
+  "version": "1.7",
+  "build": 10,
   "architecture": "arm64",
-  "sha256": "6595730980dab4647a9c349de0c4099f8de83c26e4833d1e90626ffafa18436b",
+  "sha256": "93d84bb21d08f5f7e81cef2d95efb4d10687e7bd00758a19d548c0ea0d15eb44",
   "minimumSystemVersion": "13.0",
-  "download": "https://awaisjamil.com/app-switch/downloads/App-Switch-1.6-arm64.dmg"
+  "download": "https://awaisjamil.com/app-switch/downloads/App-Switch-1.7-arm64.dmg"
 }
