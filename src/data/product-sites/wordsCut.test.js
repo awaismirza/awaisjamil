@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import test from 'node:test'
@@ -7,12 +8,16 @@ import { products } from '../products.js'
 
 test('WordsCut no longer sends visitors to the retired distribution repository', () => {
   assert.doesNotMatch(JSON.stringify(wordsCut), /github\.io\/wordscut|github\.com\/awaismirza\/wordscut(?:["/])/)
-  assert.equal(wordsCut.facts.find((fact) => fact.label === 'Latest Mac build').value, '1.0.0')
+  assert.equal(wordsCut.facts.find((fact) => fact.label === 'Latest Mac build').value, '1.30.0')
 })
 
-test('without a configured checkout, WordsCut offers contact rather than a fake purchase', () => {
-  assert.match(wordsCut.download.url, /^mailto:/)
-  assert.doesNotMatch(wordsCut.download.label, /buy|download/i)
+test('the production download and update feed point to the same published installer', () => {
+  const feed = JSON.parse(readFileSync('public/wordscut/updates-arm64.json', 'utf8'))
+  assert.equal(wordsCut.download.url, '/wordscut/downloads/WordsCut_1.30.0_aarch64.dmg')
+  assert.equal(feed.download, new URL(wordsCut.download.url, 'https://awaisjamil.com').href)
+  const dmg = readFileSync(resolve('public', `.${wordsCut.download.url}`))
+  assert.equal(createHash('sha256').update(dmg).digest('hex'), feed.sha256)
+  assert.match(wordsCut.download.label, /download/i)
   assert.match(wordsCut.terms.summary, /earlier 1\.0\.0 release remains subject to its existing licence/)
 })
 

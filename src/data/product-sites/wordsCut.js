@@ -23,15 +23,13 @@ export const wordsCut = {
   accentOnDark: '#9AA8FF',
   accentDark: '#3644B8',
   accentSoft: 'rgba(79, 94, 232, 0.12)',
-  download: checkoutUrl
-    ? { kind: 'website', url: '/wordscut/downloads/WordsCut_1.30.0_aarch64.dmg', label: 'Download WordsCut for Mac', compactLabel: 'Download' }
-    : { kind: 'website', url: 'mailto:support@awaisjamil.com?subject=WordsCut%20paid%20release', label: 'Ask about the paid release', compactLabel: 'Contact' },
+  download: { kind: 'website', url: '/wordscut/downloads/WordsCut_1.30.0_aarch64.dmg', label: 'Download WordsCut for Mac', compactLabel: 'Download' },
 
   facts: [
     { label: 'Platform', value: 'macOS 13+ · Apple Silicon' },
-    { label: 'Availability', value: checkoutUrl ? 'Free editor · one-time Pro upgrade' : 'Paid release in preparation' },
+    { label: 'Availability', value: checkoutUrl ? 'Free editor · one-time Pro upgrade' : 'Free editor · 15-day Pro trial' },
     { label: 'Data', value: 'Local-first · No telemetry' },
-    { label: 'Latest Mac build', value: checkoutUrl ? '1.30.0' : '1.0.0' },
+    { label: 'Latest Mac build', value: '1.30.0' },
   ],
 
   hero: {
@@ -39,14 +37,15 @@ export const wordsCut = {
     headline: 'Edit words.',
     headlineAccent: 'Shape video.',
     sub: 'A local-first desktop editor for cutting talking-head videos, podcasts, interviews, courses, and creator clips by editing their transcript. Delete a word and the matching video disappears — everything runs on your Mac.',
+    ctaNote: checkoutUrl ? undefined : 'Lifetime purchases are temporarily paused. The free editor and 15-day Pro trial are available.',
     ctas: [...(checkoutUrl ? [{ label: 'Buy lifetime Pro', href: checkoutUrl }] : []), { label: 'Purchase and release questions', href: '/products/wordscut/support' }],
-    badges: ['Local transcription', 'Apple Silicon · macOS 13+', checkoutUrl ? 'Free download · lifetime Pro available' : 'Paid release coming soon'],
+    badges: ['Local transcription', 'Apple Silicon · macOS 13+', 'Free download · 15-day Pro trial'],
   },
 
   closing: {
     ...(checkoutUrl ? { secondaryAction: { label: 'Buy lifetime Pro', href: checkoutUrl } } : {}),
     title: 'Cut your next video by editing words.',
-    sub: checkoutUrl ? 'Open Upgrade beside Export to see your plan or start a 15-day Pro trial. Buy lifetime Pro for US$49.99 or A$49.99 in Australia.' : 'WordsCut is the new name for YusafCut. Existing .scribe projects remain compatible. Purchase details and customer download delivery will be available here when checkout is ready.',
+    sub: checkoutUrl ? 'Open Upgrade beside Export to see your plan or start a 15-day Pro trial. Buy lifetime Pro for US$49.99 or A$49.99 in Australia.' : 'Download the free Mac editor. Choose Upgrade beside Export to start an optional 15-day Pro trial. Lifetime purchases are temporarily paused.',
   },
 
   screenshotFormat: 'desktop',
