@@ -1,5 +1,7 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
+import { Button } from '../components/Button.jsx'
+import { site } from '../data/site.js'
 import { CTASection } from '../components/CTASection.jsx'
 import { Footer } from '../components/Footer.jsx'
 import { Marquee } from '../components/fx/Marquee.jsx'
@@ -19,7 +21,7 @@ function Process() {
     <section className="border-t border-line bg-surface/40 py-24 sm:py-32">
       <div className="section-shell grid gap-14 lg:grid-cols-[0.85fr_1fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading label="How I work" title="A practical, focused process from problem to launch." />
+          <SectionHeading label="How I work" title="How we get from an idea to a working release." />
         </div>
         <ol className="relative grid gap-6" ref={ref}>
           <div aria-hidden="true" className="absolute bottom-6 left-7 top-6 w-px bg-line">
@@ -54,15 +56,19 @@ export function ServicesPage() {
     <>
       <Seo
         title="Services"
-        description="Software development services for web applications, iOS apps, MVPs, AI automation, APIs, cloud integration, and technical consulting."
+        description="AI consulting and software development in Melbourne. Agent harnesses, AI implementation and team training, alongside custom web applications and native iOS apps."
         path="/services"
       />
 
       <PageHero
-        description="I help with web applications, iOS apps, MVPs, AI workflows, API integration, and technical consulting — with a focus on clean interfaces, maintainable systems, and products people can actually use."
+        description="I build agent harnesses for engineering teams, integrate AI into existing software, and coach the people who will use it. I also design and ship web and iOS apps, from the first prototype to a polished release."
         label="Services"
-        title="Software development services for practical products, polished interfaces, and reliable delivery."
-      />
+        title="AI consulting and software development for practical products."
+        highlight="practical products."
+      >
+        <Button href={`mailto:${site.email}?subject=${encodeURIComponent(site.consulting.emailSubject)}`}>Email me</Button>
+        {site.phone && <Button href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} variant="secondary">Call {site.phone}</Button>}
+      </PageHero>
 
       <section className="pb-24">
         <motion.div
@@ -111,9 +117,9 @@ export function ServicesPage() {
 
       <CTASection
         buttonHref="/contact"
-        buttonText="Contact Me"
-        description="Have an app, automation idea, or web product you want to build?"
-        headline="Ready to start a project?"
+        buttonText="Discuss a project"
+        description="Tell me what your team is trying to build, where the work slows down, and what a useful first release would look like."
+        headline="What would you like to build or improve?"
       />
 
       <Footer />
