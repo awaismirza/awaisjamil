@@ -1,6 +1,6 @@
 import { ArchiveRestore, Hand, Keyboard, Mouse, MousePointer2, PanelsTopLeft } from 'lucide-react'
 
-const downloadUrl = '/app-switch/downloads/App-Switch-1.9-arm64.dmg'
+const downloadUrl = '/app-switch/downloads/App-Switch-1.10-arm64.dmg'
 const version = downloadUrl.match(/App-Switch-([\d.]+)-arm64\.dmg$/)[1]
 const releasesPath = '/app-switch/releases'
 
@@ -80,6 +80,7 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      {"heading": "Version 1.10 · Custom window layouts and menu-bar shortcuts", "blocks": [{"p": "December 2, 2026 · Build 14"}, {"ul": ["See the shortcuts assigned to running apps and snapping actions from the App Switch menu bar. Open Mouse Buttons, Magic Mouse or Trackpad to see or edit gesture mappings.", "Create named custom window layouts with an X and Y position, width, height, a live preview and an optional shortcut.", "Windows Snapping shows assigned actions first. Expand More to reveal unassigned actions and any assigned actions that need extra space."]}]},
       { heading: 'Version 1.9 · Gestures', blocks: [
         { p: 'December 2, 2026 · Build 13' },
         { ul: [
@@ -138,6 +139,8 @@ export const appSwitch = {
     intro: 'Get help setting up your first shortcut, moving your library or activating a purchase.',
     checklist: ['Your macOS and App Switch versions', 'For shortcut problems, the app and keys you assigned', 'For purchase problems, the checkout email and purchase date. Keep your activation code and card details private.'],
     faqs: [
+      {"q": "How do I create a custom window layout?", "a": "Open Windows Snapping and choose New Custom Value. Enter a name, X, Y, width and height. X and Y count from the top-left of the focused window’s usable display, in macOS points. Check the preview and optionally record a shortcut. Save, then focus a window and use the shortcut or choose the layout from the menu bar. On a smaller display, App Switch fits the layout inside the usable area."},
+      {"q": "Where can I see my assigned shortcuts and gestures?", "a": "Open the App Switch keyboard icon in the menu bar. Running Apps shows saved app shortcuts alongside open apps. Windows Snapping shows assigned actions first, with unassigned actions under More. In Windows Snapping settings, expand More to set an unassigned shortcut. The Mouse Buttons, Magic Mouse and Trackpad menus show saved gestures and the actions they run."},
       { q: 'How do I install App Switch?', a: 'Download the disk image on an Apple silicon Mac running macOS 13 or later. Open the image, drag App Switch into Applications, then launch it from Applications.' },
       { q: 'How do I reopen App Switch?', a: 'Choose Open App Switch… from the keyboard icon in the macOS menu bar. Command–W closes settings and leaves hotkeys active. App Switch stays out of the Dock and Command–Tab.' },
       { q: 'How do I update App Switch?', a: 'If you have version 1.4 or earlier, download the current version from the [App Switch overview](/app-switch/), quit App Switch and replace the existing copy in Applications. Your shortcuts and license carry over. From version 1.5, the app checks for updates at launch and daily while running. Choose Check for Updates… from its menu bar icon to check manually. When a newer compatible release is available, choose Download and Relaunch or Later.' },
