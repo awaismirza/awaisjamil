@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { ease } from '../../lib/animation.js'
 import { SplitWords } from '../fx/SplitWords.jsx'
+import { NotFoundPage } from '../../pages/NotFoundPage.jsx'
 import { Seo } from '../Seo.jsx'
 import { Eyebrow } from './ProductOverviewPage.jsx'
 import { InlineText } from './InlineText.jsx'
@@ -70,8 +71,10 @@ export function ProductDocPage({ kind }) {
   const site = useOutletContext()
   const doc = site[kind]
   const path = `${site.publicPath ?? `/products/${site.slug}`}/${kind}`
+  const active = useActiveSection(doc?.sections.length ?? 0)
+  if (!doc) return <NotFoundPage />
   const showContents = doc.sections.length >= 4
-  const active = useActiveSection(doc.sections.length)
+  const isReleaseHistory = kind === 'releases'
 
   return (
     <>
@@ -89,7 +92,7 @@ export function ProductDocPage({ kind }) {
           style={{ background: 'var(--accent-soft)' }}
         />
         <div className="section-shell py-14 sm:py-20">
-          <Eyebrow>Legal</Eyebrow>
+          <Eyebrow>{isReleaseHistory ? site.name : 'Legal'}</Eyebrow>
           <SplitWords
             className="mt-6 font-display text-5xl font-semibold tracking-[-0.04em] text-ink sm:text-6xl"
             text={doc.title}
@@ -132,12 +135,14 @@ export function ProductDocPage({ kind }) {
                   whileInView={{ opacity: 1, y: 0 }}
                 >
                   <h2 className="flex items-baseline gap-4 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                    <span className="font-mono text-sm font-medium text-[var(--accent)]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                    {!isReleaseHistory ? (
+                      <span className="font-mono text-sm font-medium text-[var(--accent)]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    ) : null}
                     {section.heading}
                   </h2>
-                  <div className="mt-4 grid gap-4 text-base leading-7 text-slate sm:pl-10">
+                  <div className={clsx('mt-4 grid gap-4 text-base leading-7 text-slate', !isReleaseHistory && 'sm:pl-10')}>
                     {section.blocks.map((block, blockIndex) => (
                       <Block block={block} key={blockIndex} />
                     ))}

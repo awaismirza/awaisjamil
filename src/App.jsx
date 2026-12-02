@@ -69,6 +69,7 @@ export default function App() {
           <Route path="privacy" element={<ProductDocPage kind="privacy" />} />
           <Route path="terms" element={<ProductDocPage kind="terms" />} />
           <Route path="support" element={<ProductSupportPage />} />
+          <Route path="releases" element={<ProductDocPage kind="releases" />} />
         </Route>
       ))}
       </Routes>

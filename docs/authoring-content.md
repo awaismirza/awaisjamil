@@ -156,6 +156,8 @@ Every registered internal product must expose all four pages:
 
 `privacy` and `terms` each require `title`, `lastUpdated`, `seoDescription`, `summary`, and `sections`. A section has a `heading` and `blocks`; blocks use `{ p: '…' }`, `{ ul: ['…'] }`, or `{ h3: '…' }`. Markdown-style links in strings are rendered by the shared `InlineText` component.
 
+A product can define an optional `releases` document with `title`, `seoDescription`, and `sections` in the same block format. Put the newest release first. The layout links to the version history at `/releases` under the product path, and direct product pages include a static copy.
+
 `support` requires `email`, `intro`, and product-specific `faqs`; it may also have `checklist` and `links`. Do not use boilerplate FAQ answers that contradict the app’s actual support flow.
 
 ### 6. Navigation, dark mode, and SEO are automatic—but verify them

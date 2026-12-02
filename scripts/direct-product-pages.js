@@ -33,8 +33,19 @@ function pages(product) {
   const closingSection = secondaryAction
     ? `<section class="my-6"><h2 class="text-xl font-semibold">${escape(closing.title)}</h2><p class="mt-3">${escape(closing.sub)}</p><p class="mt-3"><a class="focus-ring underline" href="${escape(secondaryAction.href)}" rel="noreferrer">${escape(secondaryAction.label)}</a></p></section>`
     : ''
+  const releaseHistory = product.releases
+  const releaseHighlight = releaseHistory
+    ? sections({ sections: releaseHistory.sections.slice(0, 1) })
+    : ''
   return [
-    { route: '', label: 'Overview', title: product.name, description: product.seoDescription, body: `<p class="mt-3">${escape(product.hero.sub)}</p>${downloadLink}${closingSection}` },
+    { route: '', label: 'Overview', title: product.name, description: product.seoDescription, body: `<p class="mt-3">${escape(product.hero.sub)}</p>${downloadLink}${releaseHighlight}${closingSection}` },
+    ...(releaseHistory ? [{
+      route: 'releases',
+      label: releaseHistory.title,
+      title: releaseHistory.title,
+      description: releaseHistory.seoDescription,
+      body: sections(releaseHistory),
+    }] : []),
     ...['privacy', 'terms'].map((route) => {
       const document = product[route]
       return {

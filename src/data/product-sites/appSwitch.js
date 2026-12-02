@@ -1,4 +1,14 @@
-import { ArchiveRestore, Keyboard, PanelsTopLeft } from 'lucide-react'
+import { ArchiveRestore, Hand, Keyboard, Mouse, MousePointer2, PanelsTopLeft } from 'lucide-react'
+
+const downloadUrl = '/app-switch/downloads/App-Switch-1.9-arm64.dmg'
+const version = downloadUrl.match(/App-Switch-([\d.]+)-arm64\.dmg$/)[1]
+const releasesPath = '/app-switch/releases'
+
+const gestureFeatures = [
+  { icon: Hand, title: 'Mac trackpad', description: 'Use three, four or five fingers to tap, click or swipe on your built-in trackpad or Magic Trackpad. Try a three-finger tap to snap a window to the left half.' },
+  { icon: Mouse, title: 'Magic Mouse', description: 'Assign taps, multi-finger clicks and two- or three-finger swipes. Try a two-finger swipe to run an Apple Shortcut, or map a click at the centre to middle click.' },
+  { icon: MousePointer2, title: 'Mouse buttons', description: 'Map the wheel click and buttons 4–8 on a regular mouse. Hold a modifier to use the left or right button. Try a side button to bring your calendar forward.' },
+]
 
 const support = 'support@awaisjamil.com'
 const contact = `[Contact App Switch support](mailto:${support}?subject=App%20Switch)`
@@ -13,25 +23,26 @@ export const appSwitch = {
   publicPath: '/app-switch',
   directPages: true,
   name: 'App Switch',
-  category: 'Mac keyboard shortcuts',
+  category: 'Mac shortcuts and gestures',
   icon: '/app-switch/icon.png',
-  seoDescription: 'Launch, focus or hide Mac apps with left- and right-handed keyboard shortcuts. Try unlimited shortcuts for 15 days on an Apple silicon Mac.',
+  seoDescription: 'Switch Mac apps, arrange windows and run shortcuts with keyboard commands, trackpad gestures, Magic Mouse gestures or mouse buttons.',
   accent: '#364fbe',
   accentOnDark: '#a6baff',
   accentDark: '#293793',
   accentSoft: 'rgba(71, 99, 202, 0.12)',
   download: {
     kind: 'website',
-    url: '/app-switch/downloads/App-Switch-1.9-arm64.dmg',
+    url: downloadUrl,
     label: 'Download and try free',
     compactLabel: 'Download and try free',
   },
   hero: {
     eyebrow: 'App Switch for Mac',
-    headline: 'Left ⌘ for Calendar.',
-    headlineAccent: 'Right ⌘ for Notes.',
-    sub: `Give each side of your keyboard its own app shortcuts, then snap the focused window into place. Try unlimited shortcuts free for 15 days, then keep three free. ${checkout ? 'Unlock Unlimited for a one-time US$4.99 (A$4.99 in Australia).' : 'Unlimited will cost US$4.99 once (A$4.99 in Australia). Paid upgrades are coming soon.'}`,
-    ctaNote: 'Version 1.8 · Apple silicon · macOS 13 or later. Signed by Awais Jamil and notarized by Apple.',
+    headline: 'Swipe. Tap.',
+    headlineAccent: 'Switch.',
+    sub: 'Switch apps, arrange windows and run shortcuts with a Mac trackpad, Magic Mouse or regular mouse. You can still assign different shortcuts to the left and right sides of your keyboard.',
+    ctas: [{ href: releasesPath, label: 'Version history' }],
+    ctaNote: `Version ${version} · Apple silicon · macOS 13 or later`,
     heroShot: '/app-switch/editor.png',
     heroShotAlt: 'App Switch shortcut editor with Right Command and K assigned to Notes',
   },
@@ -43,8 +54,9 @@ export const appSwitch = {
     title: 'My Shortcuts',
     caption: 'Use the switch beside an app to pause its shortcut, or pause all app shortcuts from the top of My Shortcuts.',
   }],
-  featuresTitle: 'Decide what each keypress does',
+  featuresTitle: 'Shortcuts for every input',
   features: [
+    ...gestureFeatures,
     { icon: Keyboard, title: 'Use either side', description: 'Assign left and right Command, Option, Shift or Control independently. Tap a modifier on its own or pair it with a character key.' },
     { icon: PanelsTopLeft, title: 'Bring an app forward', description: 'Launch a closed app, focus a running app, or tap again to hide it. Choose running-only mode to leave the keypress alone when the app is closed.' },
     { icon: PanelsTopLeft, title: 'Snap and restore windows', description: 'Turn on Windows Snapping in the sidebar. Press Control–Option–← to put one window on the left, then focus another and press Control–Option–→ to place it beside the first. Control–Option–Delete restores the focused window.' },
@@ -52,6 +64,60 @@ export const appSwitch = {
     { icon: PanelsTopLeft, title: 'Pick a window', description: 'Choose Edit beside an app shortcut and select Show window picker. Press the shortcut while the app is in front, then click a window or use the arrows and Return.' },
     { icon: ArchiveRestore, title: 'Take your shortcuts along', description: 'Export your assignments as a JSON file. On another Mac, restore the whole library or merge it and review conflicts individually.' },
   ],
+  howItWorksTitle: 'Set up a gesture',
+  howItWorks: [
+    { title: 'Choose your device', description: 'Open Gestures in the App Switch sidebar. Choose Trackpad, Magic Mouse or Mouse Buttons, then select Add Gesture.' },
+    { title: 'Pick it or detect it', description: 'Choose an input from the menu or select Detect and perform it. Add a modifier if you want a separate action for the same gesture.' },
+    { title: 'Choose an action', description: 'Open an app, send a keyboard shortcut, move or resize a window, run an Apple Shortcut, open a file or trigger a system action such as Mission Control.' },
+  ],
+  releases: {
+    title: 'Version history',
+    seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
+    sections: [
+      { heading: 'Version 1.9 · Gestures', blocks: [
+        { p: 'December 2, 2026 · Build 13' },
+        { ul: [
+          ...gestureFeatures.map(({ title, description }) => `${title}. ${description}`),
+          'Trackpads also support TipTap left and right. On Magic Mouse, choose one-, two- or three-finger taps, and two- or three-finger clicks.',
+          'Use Detect to record an input, add optional modifiers, and enable, edit or remove each assignment.',
+          'Gestures can launch or focus an app, send a keyboard shortcut, move or resize a window, run an Apple Shortcut, open a file, run an Automator workflow or AppleScript, or invoke Mission Control, Application Windows, Show Desktop or Middle Click.',
+          'Improved focus when bringing a hidden app forward with a running-only shortcut.',
+        ] },
+        { p: 'Gestures use Accessibility access. macOS system gestures can still fire, so turn off conflicting gestures in System Settings. Shortcut backups currently cover keyboard shortcuts.' },
+      ] },
+      { heading: 'Version 1.8 · Multiple displays', blocks: [
+        { p: 'November 29, 2026 · Build 12' },
+        { ul: [
+          'Move the focused window to the next or previous display with Control–Option–Shift–→ or Control–Option–Shift–←. The window keeps its relative size and position.',
+          'Edit both display shortcuts under Windows Snapping. Control–Option–Delete restores the window to its original position and size.',
+        ] },
+      ] },
+      { heading: 'Version 1.7.1 · Menu bar', blocks: [
+        { p: 'November 29, 2026 · Build 11' },
+        { ul: ['App Switch lives in the menu bar. Command–W closes settings while shortcuts keep working. Choose Open App Switch… from the menu bar to reopen settings.'] },
+      ] },
+      { heading: 'Version 1.7 · Window picker', blocks: [
+        { p: 'November 29, 2026 · Build 10' },
+        { ul: ['Added Edit buttons for app and snapping shortcuts.', 'Added a per-app window picker with thumbnails, mouse selection and keyboard navigation.', 'Renamed Window Shortcuts to Windows Snapping.'] },
+      ] },
+      { heading: 'Version 1.6 · Window snapping', blocks: [
+        { p: 'November 29, 2026 · Build 9' },
+        { ul: ['Snap windows into halves, corners or thirds with editable shortcuts. Restore returns a window to its original frame.', 'Pause app shortcuts individually or all at once while keeping window snapping available.', 'Improved focus when bringing a hidden app forward in running-only mode.'] },
+      ] },
+      { heading: 'Version 1.5.1 · Hide and refocus fix', blocks: [
+        { p: 'November 28, 2026 · Build 8' },
+        { ul: ['Fixed a false error after an app successfully hides. Pressing its shortcut again brings it forward.'] },
+      ] },
+      { heading: 'Version 1.5 · In-app updates', blocks: [
+        { p: 'November 28, 2026 · Build 7' },
+        { ul: ['Added signed in-app updates for Apple silicon Macs.', 'Added the License Manager for checking an activation code and getting purchase recovery help.'] },
+      ] },
+      { heading: 'Version 1.4 · Keyboard shortcuts', blocks: [
+        { p: 'Build 6' },
+        { ul: ['Added side-specific modifier keys and running-only app shortcuts.', 'Back up and restore assignments, review merge conflicts, or undo the last import.', 'Try unlimited shortcuts for 15 days. Keep three active for free or unlock Unlimited with a one-time purchase.'] },
+      ] },
+    ],
+  },
   pricing: {
     title: 'Start with 15 days of unlimited shortcuts',
     sub: 'The trial starts when you open App Switch. When it ends, your first three shortcuts stay active for free. All other assignments stay saved.',
@@ -70,6 +136,7 @@ export const appSwitch = {
       { q: 'How do I reopen App Switch?', a: 'Choose Open App Switch… from the keyboard icon in the macOS menu bar. Command–W closes settings and leaves hotkeys active. App Switch stays out of the Dock and Command–Tab.' },
       { q: 'How do I update App Switch?', a: 'If you have version 1.4 or earlier, download the current version from the [App Switch overview](/app-switch/), quit App Switch and replace the existing copy in Applications. Your shortcuts and license carry over. From version 1.5, the app checks for updates at launch and daily while running. Choose Check for Updates… from its menu bar icon to check manually. When a newer compatible release is available, choose Download and Relaunch or Later.' },
       { q: 'How do I set up my first shortcut?', a: 'Allow App Switch in System Settings → Privacy & Security → Accessibility. In App Switch, choose a running or installed app and select Set Shortcut. Click the modifier buttons for a tap shortcut, or select Record and press a combination. Save and try it from another app.' },
+      { q: 'How do I set up a gesture?', a: 'Open Gestures in the sidebar and select your device. Choose Add Gesture and pick an input or use Detect. Choose an action, then save. App Switch needs Accessibility access. If a macOS gesture also fires, check your Mouse or Trackpad settings for a conflict.' },
       { q: 'How do I start using Windows Snapping?', a: 'Open App Switch from the keyboard icon in the menu bar. Select Windows Snapping in the sidebar and turn it on. Allow Accessibility access if prompted. Focus the window you want to arrange. You can try a layout from the Windows Snapping menu before assigning it a shortcut.' },
       { q: 'Which keys snap a window to a half, corner or third?', a: 'Hold Control and Option and press an arrow for the corresponding screen half. For corners, use U and I for top left and top right, or J and K for bottom left and bottom right. D, F and G select the left, centre and right thirds. E, R and T select the left, centre and right two-thirds layouts. The defaults accept Control and Option on either side of the keyboard.' },
       { q: 'How do I move a window to my other monitor?', a: 'With Windows Snapping enabled, focus the window and press Control–Option–Shift–→ for the next display or Control–Option–Shift–← for the previous display. The shortcuts wrap around at either end of your display arrangement. Choose Edit beside Move to Next Display or Move to Previous Display to change the keys. Control–Option–Delete restores the frame from before the first snap or move.' },

@@ -13,21 +13,22 @@ import { SocialLinks } from '../SocialIcons.jsx'
 import { ThemeToggle } from '../ThemeToggle.jsx'
 import { DownloadButton } from './DownloadButton.jsx'
 
-function navItems(base) {
+function navItems(base, releases) {
   return [
     { label: 'Overview', to: base, end: true },
+    ...(releases ? [{ label: releases.title, to: `${base}/releases` }] : []),
     { label: 'Privacy', to: `${base}/privacy` },
     { label: 'Terms', to: `${base}/terms` },
     { label: 'Support', to: `${base}/support` },
   ]
 }
 
-function ProductNav({ items }) {
+function ProductNav({ items, wide }) {
   const { pathname } = useLocation()
   const active = items.find((item) => (item.end ? pathname === item.to : pathname.startsWith(item.to)))?.to
 
   return (
-    <div className="glass hidden items-center rounded-full p-1 md:flex">
+    <div className={clsx('glass hidden items-center rounded-full p-1', wide ? 'lg:flex' : 'md:flex')}>
       {items.map((item) => (
         <NavLink
           className={clsx(
@@ -97,7 +98,8 @@ export function ProductSiteLayout({ productSlug }) {
   if (!site) return <NotFoundPage />
 
   const base = site.publicPath ?? `/products/${slug}`
-  const items = navItems(base)
+  const items = navItems(base, site.releases)
+  const wideNav = Boolean(site.releases)
   const icon = (isDark && site.iconDark) || site.icon
 
   return (
@@ -149,18 +151,18 @@ export function ProductSiteLayout({ productSlug }) {
               <span className="font-display text-lg font-semibold tracking-tight">{site.name}</span>
             </Link>
 
-            <ProductNav items={items} />
+            <ProductNav items={items} wide={wideNav} />
 
             <div className="flex items-center gap-2">
               <ThemeToggle />
-              <div className="hidden items-center gap-2 md:flex">
+              <div className={clsx('hidden items-center gap-2', wideNav ? 'lg:flex' : 'md:flex')}>
                 <DownloadButton compact site={site} />
                 {site.androidDownload ? <DownloadButton compact platform="android" site={site} /> : null}
               </div>
               <button
                 aria-expanded={open}
                 aria-label={open ? 'Close navigation' : 'Open navigation'}
-                className="focus-ring grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-line bg-surface/60 md:hidden"
+                className={clsx('focus-ring grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-line bg-surface/60', wideNav ? 'lg:hidden' : 'md:hidden')}
                 onClick={() => setOpen((value) => !value)}
                 type="button"
               >
@@ -173,7 +175,7 @@ export function ProductSiteLayout({ productSlug }) {
             {open ? (
               <motion.div
                 animate={{ height: 'auto', opacity: 1 }}
-                className="overflow-hidden md:hidden"
+                className={clsx('overflow-hidden', wideNav ? 'lg:hidden' : 'md:hidden')}
                 exit={{ height: 0, opacity: 0 }}
                 initial={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.4, ease }}
