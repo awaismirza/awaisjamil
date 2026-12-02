@@ -14,6 +14,7 @@ import { useTheme } from '../../lib/useTheme.js'
 import { AnimatedTimerDial } from './AnimatedTimerDial.jsx'
 import { AnimatedRecordingWaveform } from './AnimatedRecordingWaveform.jsx'
 import { DownloadButton } from './DownloadButton.jsx'
+import { GesturePreview } from './GesturePreview.jsx'
 
 const accentGradientText =
   'inline-block bg-gradient-to-r from-[var(--accent)] to-[var(--accent-dark)] bg-clip-text pr-[0.04em] text-transparent dark:to-[var(--accent)]'
@@ -122,6 +123,7 @@ function HeroVisual({ site, isDark }) {
   if (timerShowcase) {
     return <AnimatedTimerDial label={timerShowcase.label} totalMinutes={timerShowcase.totalMinutes} />
   }
+  if (hero.gestureDemo) return <GesturePreview alt={hero.heroShotAlt} demo={hero.gestureDemo} image={hero.heroShot} />
   if (hero.heroShot && site.screenshotFormat === 'desktop') {
     return <img alt={hero.heroShotAlt} className="h-auto w-full max-w-[28rem] rounded-2xl border border-line shadow-soft" src={(isDark && hero.heroShotDark) || hero.heroShot} />
   }
@@ -150,7 +152,10 @@ function Hero({ site, isDark }) {
         ]}
         intensity={0.7}
       />
-      <div className="section-shell grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:gap-16 lg:pb-28">
+      <div className={clsx(
+        'section-shell grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:pb-28',
+        hero.gestureDemo ? 'gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10' : 'lg:grid-cols-[1fr_auto] lg:gap-16',
+      )}>
         <div>
           <motion.div animate={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 10 }} transition={{ duration: 0.6, ease }}>
             <Eyebrow>{hero.eyebrow}</Eyebrow>
@@ -158,14 +163,20 @@ function Hero({ site, isDark }) {
           <SplitWords
             accentClassName={accentGradientText}
             breakBeforeHighlight
-            className="mt-6 max-w-2xl text-balance font-display text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-ink sm:text-7xl"
+            className={clsx(
+              'mt-6 max-w-2xl text-balance font-display font-semibold leading-[1.02] tracking-[-0.045em] text-ink',
+              hero.gestureDemo ? 'text-[clamp(2.5rem,7vw,4.5rem)] lg:text-[clamp(2.5rem,4.65vw,4.5rem)]' : 'text-5xl sm:text-7xl',
+            )}
             delay={0.1}
             highlight={hero.headlineAccent}
             text={headline}
           />
           <motion.p
             animate={{ opacity: 1, y: 0 }}
-            className="mt-7 max-w-xl text-pretty text-lg leading-8 text-slate"
+            className={clsx(
+              'max-w-xl text-pretty text-slate',
+              hero.gestureDemo ? 'mt-5 text-base leading-7 sm:mt-7 sm:text-lg sm:leading-8' : 'mt-7 text-lg leading-8',
+            )}
             initial={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.9, delay: 0.35, ease }}
           >
@@ -174,7 +185,7 @@ function Hero({ site, isDark }) {
 
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="mt-10 flex flex-wrap items-center gap-3"
+            className={clsx('flex flex-wrap items-center gap-3', hero.gestureDemo ? 'mt-7 sm:mt-10' : 'mt-10')}
             initial={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.9, delay: 0.5, ease }}
           >
@@ -215,7 +226,7 @@ function Hero({ site, isDark }) {
 
         <motion.div
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="mx-auto"
+          className={clsx('mx-auto', hero.gestureDemo && 'w-full min-w-0 max-w-[40rem]')}
           initial={{ opacity: 0, y: 30, scale: 0.94 }}
           transition={{ duration: 1, delay: 0.2, ease }}
         >

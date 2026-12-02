@@ -90,6 +90,7 @@ The standard overview renderer reads these optional sections when present:
 | --- | --- |
 | `facts` | Short platform/pricing/privacy facts below the hero |
 | `hero` | Eyebrow, two-part heading, product copy, app screenshot, badges, and optional CTAs |
+| `hero.gestureDemo` | Optional preview that shows a pointer gesture opening an app and another snapping a window. Include `label`, `target`, and `mouse` and `trackpad` examples with `device`, `description`, and `action`. Use the product’s desktop `heroShot` and `heroShotAlt`. |
 | `metrics` | Concise proof points |
 | `screenshots` | App/gallery screenshots; use `src`, `alt`, `title`, and `caption`. Set `screenshotFormat: 'desktop'` for full-width landscape captures. |
 | `features` | Feature cards, each with a `lucide-react` icon, title, and accurate description |
