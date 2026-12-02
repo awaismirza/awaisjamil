@@ -22,7 +22,7 @@ export const appSwitch = {
   accentSoft: 'rgba(71, 99, 202, 0.12)',
   download: {
     kind: 'website',
-    url: '/app-switch/downloads/App-Switch-1.8-arm64.dmg',
+    url: '/app-switch/downloads/App-Switch-1.9-arm64.dmg',
     label: 'Download and try free',
     compactLabel: 'Download and try free',
   },
