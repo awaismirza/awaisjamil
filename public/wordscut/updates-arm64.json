@@ -1,7 +1,7 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "architecture": "arm64",
   "minimumSystemVersion": "13.0",
-  "download": "https://awaisjamil.com/wordscut/downloads/WordsCut_2.2.0_aarch64.dmg",
-  "sha256": "8ebcffc976b9ad1b3c98d6e0fac41f5b39dd753ce9b7734293183378d2f5fe45"
+  "download": "https://awaisjamil.com/wordscut/downloads/WordsCut_2.3.0_aarch64.dmg",
+  "sha256": "9b09db83ee11c5cd6044f61102e130c32d3f21fb81a439e40d300ca814be69c4"
 }
