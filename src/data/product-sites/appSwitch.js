@@ -1,4 +1,4 @@
-import { ArchiveRestore, Hand, Keyboard, Mouse, MousePointer2, PanelsTopLeft } from 'lucide-react'
+import { ArchiveRestore, Camera, ClipboardList, Gauge, Hand, Keyboard, Mouse, MousePointer2, PanelsTopLeft, PenTool, Timer, Video, Wrench } from 'lucide-react'
 
 const downloadUrl = '/app-switch/downloads/App-Switch-2.0-arm64.dmg'
 const version = downloadUrl.match(/App-Switch-([\d.]+)-arm64\.dmg$/)[1]
@@ -8,6 +8,16 @@ const gestureFeatures = [
   { icon: Hand, title: 'Mac trackpad', description: 'Use three, four or five fingers to tap, click or swipe on your built-in trackpad or Magic Trackpad. Try a three-finger tap to snap a window to the left half.' },
   { icon: Mouse, title: 'Magic Mouse', description: 'Assign taps, multi-finger clicks and two- or three-finger swipes. Try a two-finger swipe to run an Apple Shortcut, or map a click at the centre to middle click.' },
   { icon: MousePointer2, title: 'Mouse buttons', description: 'Map the wheel click and buttons 4–8 on a regular mouse. Hold a modifier to use the left or right button. Try a side button to bring your calendar forward.' },
+]
+
+const studioFeatures = [
+  { icon: Camera, title: 'Capture Studio', description: 'Capture an area, a window or the whole screen, on a timer or by repeating the last area. A Quick Access thumbnail lets you copy, save, annotate, pin or drag the capture into another app. Scrolling Capture stitches a long page into one image.' },
+  { icon: PenTool, title: 'Annotate in seconds', description: 'Add arrows, shapes, text with a background box, numbered counters, blur, pixelate and a spotlight. Redact every line of text in one step, then crop or place the capture on a gradient background. Single keys switch tools, such as R for rectangle and T for text.' },
+  { icon: Video, title: 'Record your screen', description: 'Record an area or a whole screen to MP4 or GIF, with optional system audio, microphone, keystrokes and your camera. Stop from the menu bar.' },
+  { icon: ClipboardList, title: 'Clipboard and text', description: 'Keep a searchable clipboard history that skips password managers. Expand snippets as you type, change text case, make QR codes, and translate or dictate text on your Mac.' },
+  { icon: Gauge, title: 'System Stats', description: 'Show CPU, memory or network in the menu bar. Click for graphs, the busiest processes, memory and swap, disk activity, and battery health and cycles.' },
+  { icon: Timer, title: 'Keep Awake and timers', description: 'Keep your Mac awake for a set time, run a countdown or a Pomodoro, and set alarms, all from the menu bar.' },
+  { icon: Wrench, title: 'More than 50 tools', description: 'Turn on only what you need. Options include a window switcher, menu bar icon hider, calendar and world clocks, drop shelf, app uninstaller, disk space map, colour picker, screen ruler, presenter tools, audio devices and more. Each tool has its own page, settings and shortcuts.' },
 ]
 
 const support = 'support@awaisjamil.com'
@@ -23,9 +33,9 @@ export const appSwitch = {
   publicPath: '/app-switch',
   directPages: true,
   name: 'App Switch',
-  category: 'Mac shortcuts and gestures',
+  category: 'Mac shortcuts, captures and tools',
   icon: '/app-switch/icon.png',
-  seoDescription: 'Switch Mac apps, arrange windows and run shortcuts with keyboard commands, trackpad gestures, Magic Mouse gestures or mouse buttons.',
+  seoDescription: 'Switch Mac apps, snap windows, capture and annotate screenshots, record your screen, and run more than 50 menu bar tools with keyboard shortcuts and gestures.',
   accent: '#364fbe',
   accentOnDark: '#a6baff',
   accentDark: '#293793',
@@ -40,7 +50,7 @@ export const appSwitch = {
     eyebrow: 'App Switch for Mac',
     headline: 'Switch apps.',
     headlineAccent: 'Snap windows.',
-    sub: 'Use a Mac trackpad, Magic Mouse or mouse buttons to open Notes, resize windows into halves, corners or thirds, and run shortcuts.',
+    sub: 'Use your keyboard, trackpad, Magic Mouse or mouse buttons to open apps and snap windows. Capture, annotate and record your screen, and turn on more than 50 menu bar tools.',
     ctas: [{ href: releasesPath, label: 'Version history' }],
     ctaNote: `Version ${version} · Apple silicon · macOS 13 or later`,
     heroShot: '/app-switch/editor.png',
@@ -59,9 +69,20 @@ export const appSwitch = {
     alt: 'My Shortcuts lists Calendar, Finder, Mail and Notes with their assigned keys',
     title: 'My Shortcuts',
     caption: 'Use the switch beside an app to pause its shortcut, or pause all app shortcuts from the top of My Shortcuts.',
+  }, {
+    src: '/app-switch/capture-editor.png',
+    alt: 'The Capture Studio editor with an arrow, a highlighted box, numbered counters and a red text label on a capture of App Switch settings',
+    title: 'Capture and annotate',
+    caption: 'Mark up a capture with shapes, text, counters and redaction, then copy, pin or save it.',
+  }, {
+    src: '/app-switch/tools.png',
+    alt: 'App Switch settings with the Tools sidebar expanded to Clipboard & Text and Timers, showing the Snippets page',
+    title: 'Every tool has its own page',
+    caption: 'Tool groups expand in the sidebar. Each tool has its own options and shortcuts.',
   }],
-  featuresTitle: 'Shortcuts for every input',
+  featuresTitle: 'Shortcuts, captures and tools in one app',
   features: [
+    ...studioFeatures,
     ...gestureFeatures,
     { icon: Keyboard, title: 'Use either side', description: 'Assign left and right Command, Option, Shift or Control independently. Tap a modifier on its own or pair it with a character key.' },
     { icon: PanelsTopLeft, title: 'Bring an app forward', description: 'Launch a closed app, focus a running app, or tap again to hide it. Choose running-only mode to leave the keypress alone when the app is closed.' },
@@ -80,6 +101,14 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.0 · Capture Studio and more than 50 tools', blocks: [
+        { p: 'December 9, 2026 · Build 15' },
+        { ul: [
+          ...studioFeatures.map(({ title, description }) => `${title}. ${description}`),
+          'Settings has a new design. Tool groups are collapsible sections in the sidebar, and every tool has its own page.',
+        ] },
+        { p: 'Capture Studio needs Screen Recording permission. Tools are off until you turn them on, and none has a shortcut until you set one.' },
+      ] },
       {"heading": "Version 1.10 · Custom window layouts and menu-bar shortcuts", "blocks": [{"p": "December 2, 2026 · Build 14"}, {"ul": ["See the shortcuts assigned to running apps and snapping actions from the App Switch menu bar. Open Mouse Buttons, Magic Mouse or Trackpad to see or edit gesture mappings.", "Create named custom window layouts with an X and Y position, width, height, a live preview and an optional shortcut.", "Windows Snapping shows assigned actions first. Expand More to reveal unassigned actions and any assigned actions that need extra space."]}]},
       { heading: 'Version 1.9 · Gestures', blocks: [
         { p: 'December 2, 2026 · Build 13' },
@@ -127,7 +156,7 @@ export const appSwitch = {
   },
   pricing: {
     title: 'Start with 15 days of unlimited shortcuts',
-    sub: 'The trial starts when you open App Switch. When it ends, your first three shortcuts stay active for free. All other assignments stay saved.',
+    sub: 'The trial starts when you open App Switch. When it ends, your first three app shortcuts stay active for free. All other assignments stay saved. Capture Studio and the tools are included on every plan.',
     plans: [
       { name: 'Free', price: '$0', description: 'Your first three shortcuts stay active after the trial.', features: ['15 days with unlimited shortcuts', 'Additional assignments stay saved'] },
       { name: 'Unlimited', price: 'US$4.99', per: 'once', description: checkout ? 'A$4.99 in Australia. Pay once to keep every assignment active.' : 'Planned one-time price, or A$4.99 in Australia. Purchases are currently unavailable.', features: ['Unlimited active shortcuts', 'Unlock your saved assignments'], note: checkout ? 'You can also upgrade from App Switch on your Mac.' : undefined, cta: checkout ? { href: checkout, label: 'Buy Unlimited' } : undefined },
@@ -139,6 +168,10 @@ export const appSwitch = {
     intro: 'Get help setting up your first shortcut, moving your library or activating a purchase.',
     checklist: ['Your macOS and App Switch versions', 'For shortcut problems, the app and keys you assigned', 'For purchase problems, the checkout email and purchase date. Keep your activation code and card details private.'],
     faqs: [
+      { q: 'How do I take and annotate a screenshot?', a: 'Open Capture Studio in the Tools sidebar, allow Screen Recording when asked, and set a shortcut for Capture Area or All-in-One. After a capture, use the Quick Access thumbnail to copy, save, pin or choose Annotate. In the editor, press a single key to change tools: V select, R rectangle, F filled rectangle, O ellipse, L line, A arrow, T text, X pixelate, B blur, S spotlight, N counter, P pencil, H highlighter and C crop. 1–8 pick a colour and [ or ] change the size. Done (Command–S) saves to History.' },
+      { q: 'How do I record my screen?', a: 'Open Screen Recording under Capture Studio, choose MP4 or GIF and any audio, keystroke or camera options, then set shortcuts for Record Area or Record Screen. A short countdown runs first. Stop from the red button in the menu bar or your stop shortcut.' },
+      { q: 'How do I turn on a tool?', a: 'Expand a group under Tools in the sidebar and choose the tool. Its page shows the options and shortcuts for that tool. You can also run tools from the Tools menu in the menu bar. Tools stay off and unassigned until you choose them.' },
+      { q: 'What does the System Stats dropdown show?', a: 'Turn on System Stats under Menu Bar and click the readings in the menu bar. The dropdown shows CPU and memory graphs, the five busiest processes, memory parts and swap, network speeds and your local address, disk space and activity, and on a laptop, battery status, health and cycles.' },
       {"q": "How do I create a custom window layout?", "a": "Open Windows Snapping and choose New Custom Value. Enter a name, X, Y, width and height. X and Y count from the top-left of the focused window’s usable display, in macOS points. Check the preview and optionally record a shortcut. Save, then focus a window and use the shortcut or choose the layout from the menu bar. On a smaller display, App Switch fits the layout inside the usable area."},
       {"q": "Where can I see my assigned shortcuts and gestures?", "a": "Open the App Switch keyboard icon in the menu bar. Running Apps shows saved app shortcuts alongside open apps. Windows Snapping shows assigned actions first, with unassigned actions under More. In Windows Snapping settings, expand More to set an unassigned shortcut. The Mouse Buttons, Magic Mouse and Trackpad menus show saved gestures and the actions they run."},
       { q: 'How do I install App Switch?', a: 'Download the disk image on an Apple silicon Mac running macOS 13 or later. Open the image, drag App Switch into Applications, then launch it from Applications.' },
@@ -158,12 +191,15 @@ export const appSwitch = {
     ],
   },
   privacy: {
-    title: 'Privacy Policy', lastUpdated: '28 November 2026',
+    title: 'Privacy Policy', lastUpdated: '9 December 2026',
     seoDescription: 'How App Switch handles shortcuts, keyboard events, purchases and support enquiries.',
-    summary: 'App Switch matches shortcuts on your Mac. Checkout and purchase activation use online services.',
+    summary: 'App Switch matches shortcuts and runs its capture and tools on your Mac. Checkout and purchase activation use online services.',
     sections: [
       { heading: 'Keyboard access', blocks: [{ p: 'Accessibility permission lets App Switch recognise global shortcuts and bring the chosen app forward. Keyboard events are matched in memory. App Switch does not record typed text or transmit keyboard events.' }] },
       { heading: 'Window previews', blocks: [{ p: 'If you enable window previews, Screen Recording permission allows App Switch to capture thumbnails of the selected app’s windows. Thumbnails stay in memory on your Mac while the picker is open. You can choose windows by title without allowing capture.' }] },
+      { heading: 'Screen captures and recordings', blocks: [{ p: 'Capture Studio uses Screen Recording permission to capture and record the screen. Captures and recordings are saved on your Mac, in the folder you choose and in a local history that you can clear or limit. Microphone and camera access are requested only if you turn on those recording options. Text recognition, text redaction and QR reading run on your Mac using Apple’s Vision framework.' }] },
+      { heading: 'Clipboard, snippets and text tools', blocks: [{ p: 'If you turn on Clipboard History, App Switch saves copied text, images and file references in its Application Support folder on your Mac. It skips copies from password managers and content marked as concealed, and you can pause capture or clear the history. Snippets and Quick Notes are also stored locally. Translate Selection uses Apple’s translation on your Mac. Dictation & Transcription uses Apple’s speech recognition and requires on-device recognition where your Mac supports it; otherwise Apple’s speech service may process the audio under Apple’s privacy policy.' }] },
+      { heading: 'Calendar and system readings', blocks: [{ p: 'Calendar & World Clocks reads upcoming events from your Mac only after you allow Calendar access. System Stats reads CPU, memory, network, disk, battery and process information on your Mac to display it. These readings are not stored or sent anywhere.' }] },
       { heading: 'Your shortcut library', blocks: [{ p: 'App Switch stores application identifiers, names, paths, assigned keys and chosen behaviours locally. The app keeps an undo copy before a restore or merge. Exporting creates a JSON file at the location you choose. If you share a backup, its recipient can see the assignments and application paths.' }] },
       { heading: 'Downloads, purchases and activation', blocks: [{ p: 'The download host and purchase activation service receive ordinary connection information, including your IP address. The app stores the trial start in local preferences and a verified activation code in your login Keychain. When activating or periodically rechecking a purchase, the app sends the checkout code to the licensing service. The License Manager sends the code you submit to check its status. For email recovery it sends the checkout email you provide. An active purchase can be recovered only through its original purchase address. Shortcut assignments, keyboard events and device identifiers are excluded from these requests.' }, { p: 'Stripe processes the payment and receives the checkout information you provide, including your email and payment details. The developer can use transaction details to verify purchases, handle refunds and resolve support requests. [Stripe Privacy Policy](https://stripe.com/privacy)' }] },
       { heading: 'Your choices and questions', blocks: [{ p: 'You can remove individual assignments, delete exported backups and revoke Accessibility permission in System Settings. If you contact support, the developer receives your email and the details you choose to share. To request access or deletion of purchase or support data, contact support. Some transaction information may need to be retained for accounting or legal purposes.' }, { p: contact }] },
