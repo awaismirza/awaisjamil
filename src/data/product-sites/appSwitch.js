@@ -1,6 +1,6 @@
 import { ArchiveRestore, Hand, Keyboard, Mouse, MousePointer2, PanelsTopLeft } from 'lucide-react'
 
-const downloadUrl = '/app-switch/downloads/App-Switch-1.10-arm64.dmg'
+const downloadUrl = '/app-switch/downloads/App-Switch-2.0-arm64.dmg'
 const version = downloadUrl.match(/App-Switch-([\d.]+)-arm64\.dmg$/)[1]
 const releasesPath = '/app-switch/releases'
 
