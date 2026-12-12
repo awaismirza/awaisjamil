@@ -97,6 +97,10 @@ The standard overview renderer reads these optional sections when present:
 | `howItWorks` | Three-step explainer |
 | `pricing` | Plan names, prices, features, notes, and one highlighted plan |
 | `closing` | Final CTA copy with `title` and `sub`. Set `secondaryAction` with `href`, `label`, and an optional Lucide `icon` to add a link after the download button. For `directPages`, the overview text fallback also shows the closing copy and secondary link. |
+| `hero.sneakPeek` | Optional tabbed hero tour (`FeatureTour`). `{ label, interval, badgeShort, scenes }`; each scene has `id`, `label`, `title`, `caption`, optional `badge`, and a `visual` (`image`, `snap`, `gesture`, `palette`, `presentation`, `switches`, `tweaks`, `picker`) with that visual's fields. Advances automatically, pauses on hover or focus, and stays still for reduced-motion users. |
+| `hero.announcement` | Optional pill link beside the eyebrow: `{ label, text, href }` |
+| `upcoming` | Optional feature grid for finished but unreleased work: `{ id, label, badge, title, sub, features }`. Move items into `features` when the release ships. |
+| `toolCatalog` | Optional grouped list of tools: `{ id, label, title, sub, groups: [{ icon, name, description, tools, badge? }] }` |
 | `timerShowcase` or `recordingShowcase` | Optional hero animation supported by `ProductOverviewPage` |
 | `directPages` | Set to `true` when a product needs direct GitHub Pages URLs without the 404 redirect. The Vite build writes a directory index for each product route with a text fallback from the same product data. |
 

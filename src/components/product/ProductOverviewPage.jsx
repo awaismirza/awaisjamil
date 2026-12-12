@@ -14,6 +14,7 @@ import { useTheme } from '../../lib/useTheme.js'
 import { AnimatedTimerDial } from './AnimatedTimerDial.jsx'
 import { AnimatedRecordingWaveform } from './AnimatedRecordingWaveform.jsx'
 import { DownloadButton } from './DownloadButton.jsx'
+import { FeatureTour } from './FeatureTour.jsx'
 import { GesturePreview } from './GesturePreview.jsx'
 
 const accentGradientText =
@@ -123,6 +124,7 @@ function HeroVisual({ site, isDark }) {
   if (timerShowcase) {
     return <AnimatedTimerDial label={timerShowcase.label} totalMinutes={timerShowcase.totalMinutes} />
   }
+  if (hero.sneakPeek) return <FeatureTour tour={hero.sneakPeek} />
   if (hero.gestureDemo) return <GesturePreview alt={hero.heroShotAlt} demo={hero.gestureDemo} image={hero.heroShot} />
   if (hero.heroShot && site.screenshotFormat === 'desktop') {
     return <img alt={hero.heroShotAlt} className="h-auto w-full max-w-[28rem] rounded-2xl border border-line shadow-soft" src={(isDark && hero.heroShotDark) || hero.heroShot} />
@@ -141,6 +143,7 @@ function HeroVisual({ site, isDark }) {
 function Hero({ site, isDark }) {
   const { hero } = site
   const headline = hero.headlineAccent ? `${hero.headline} ${hero.headlineAccent}` : hero.headline
+  const wide = Boolean(hero.gestureDemo || hero.sneakPeek)
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -154,18 +157,30 @@ function Hero({ site, isDark }) {
       />
       <div className={clsx(
         'section-shell grid items-center gap-14 pb-20 pt-12 sm:pt-16 lg:pb-28',
-        hero.gestureDemo ? 'gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10' : 'lg:grid-cols-[1fr_auto] lg:gap-16',
+        wide ? 'gap-y-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10' : 'lg:grid-cols-[1fr_auto] lg:gap-16',
       )}>
         <div>
           <motion.div animate={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 10 }} transition={{ duration: 0.6, ease }}>
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Eyebrow>{hero.eyebrow}</Eyebrow>
+              {hero.announcement ? (
+                <a
+                  className="focus-ring group inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 py-1 pl-1 pr-3 text-sm font-medium text-slate backdrop-blur transition hover:border-[color:var(--accent-line)] hover:text-ink"
+                  href={hero.announcement.href}
+                >
+                  <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs font-semibold text-white">{hero.announcement.label}</span>
+                  {hero.announcement.text}
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                </a>
+              ) : null}
+            </div>
           </motion.div>
           <SplitWords
             accentClassName={accentGradientText}
             breakBeforeHighlight
             className={clsx(
               'mt-6 max-w-2xl text-balance font-display font-semibold leading-[1.02] tracking-[-0.045em] text-ink',
-              hero.gestureDemo ? 'text-[clamp(2.5rem,7vw,4.5rem)] lg:text-[clamp(2.5rem,4.65vw,4.5rem)]' : 'text-5xl sm:text-7xl',
+              wide ? 'text-[clamp(2.5rem,7vw,4.5rem)] lg:text-[clamp(2.5rem,4.65vw,4.5rem)]' : 'text-5xl sm:text-7xl',
             )}
             delay={0.1}
             highlight={hero.headlineAccent}
@@ -175,7 +190,7 @@ function Hero({ site, isDark }) {
             animate={{ opacity: 1, y: 0 }}
             className={clsx(
               'max-w-xl text-pretty text-slate',
-              hero.gestureDemo ? 'mt-5 text-base leading-7 sm:mt-7 sm:text-lg sm:leading-8' : 'mt-7 text-lg leading-8',
+              wide ? 'mt-5 text-base leading-7 sm:mt-7 sm:text-lg sm:leading-8' : 'mt-7 text-lg leading-8',
             )}
             initial={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.9, delay: 0.35, ease }}
@@ -185,7 +200,7 @@ function Hero({ site, isDark }) {
 
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className={clsx('flex flex-wrap items-center gap-3', hero.gestureDemo ? 'mt-7 sm:mt-10' : 'mt-10')}
+            className={clsx('flex flex-wrap items-center gap-3', wide ? 'mt-7 sm:mt-10' : 'mt-10')}
             initial={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.9, delay: 0.5, ease }}
           >
@@ -226,7 +241,7 @@ function Hero({ site, isDark }) {
 
         <motion.div
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          className={clsx('mx-auto', hero.gestureDemo && 'w-full min-w-0 max-w-[40rem]')}
+          className={clsx('mx-auto', wide && 'w-full min-w-0 max-w-[40rem]')}
           initial={{ opacity: 0, y: 30, scale: 0.94 }}
           transition={{ duration: 1, delay: 0.2, ease }}
         >
@@ -410,11 +425,11 @@ function Screenshots({ site, isDark }) {
   )
 }
 
-function Features({ site }) {
+function FeatureGrid({ id, label, title, sub, badge, features }) {
   return (
-    <section className="border-t border-line py-24 sm:py-32">
+    <section className="border-t border-line py-24 sm:py-32" id={id}>
       <div className="section-shell">
-        <SectionHeader center label="Features" title={site.featuresTitle} />
+        <SectionHeader center label={label} sub={sub} title={title} />
         <motion.div
           className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
           initial="hidden"
@@ -422,16 +437,58 @@ function Features({ site }) {
           viewport={inViewOnce}
           whileInView="show"
         >
-          {site.features.map((feature) => (
+          {features.map((feature) => (
             <motion.div className="h-full" key={feature.title} variants={staggerItem}>
               <Spotlight className="h-full p-7 hover:-translate-y-1" color="var(--accent-line)">
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] transition-transform duration-500 group-hover/spot:-rotate-6 group-hover/spot:scale-110">
-                  <feature.icon size={21} />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] transition-transform duration-500 group-hover/spot:-rotate-6 group-hover/spot:scale-110">
+                    <feature.icon size={21} />
+                  </div>
+                  {badge ? (
+                    <span className="rounded-full border border-[color:var(--accent-line)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">{badge}</span>
+                  ) : null}
                 </div>
                 <h3 className="mt-6 font-display text-lg font-semibold leading-snug tracking-tight text-ink">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate">{feature.description}</p>
               </Spotlight>
             </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function ToolCatalog({ catalog }) {
+  return (
+    <section className="border-t border-line py-24 sm:py-32" id={catalog.id}>
+      <div className="section-shell">
+        <SectionHeader center label={catalog.label} sub={catalog.sub} title={catalog.title} />
+        <motion.div
+          className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+          initial="hidden"
+          variants={staggerContainer}
+          viewport={inViewOnce}
+          whileInView="show"
+        >
+          {catalog.groups.map((group) => (
+            <motion.article className="card h-full p-6" key={group.name} variants={staggerItem}>
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <group.icon size={18} />
+                </span>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-ink">{group.name}</h3>
+                {group.badge ? (
+                  <span className="ml-auto shrink-0 rounded-full border border-[color:var(--accent-line)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">{group.badge}</span>
+                ) : null}
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate">{group.description}</p>
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {group.tools.map((tool) => (
+                  <li className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink" key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </motion.article>
           ))}
         </motion.div>
       </div>
@@ -608,7 +665,9 @@ export function ProductOverviewPage() {
       {site.facts?.length ? <Facts facts={site.facts} /> : null}
       {site.metrics?.length ? <Metrics metrics={site.metrics} /> : null}
       {site.screenshots?.length ? <Screenshots isDark={isDark} site={site} /> : null}
-      {site.features?.length ? <Features site={site} /> : null}
+      {site.features?.length ? <FeatureGrid features={site.features} label="Features" title={site.featuresTitle} /> : null}
+      {site.upcoming ? <FeatureGrid {...site.upcoming} /> : null}
+      {site.toolCatalog ? <ToolCatalog catalog={site.toolCatalog} /> : null}
       {site.howItWorks?.length ? <HowItWorks site={site} /> : null}
       {site.pricing ? <Pricing pricing={site.pricing} /> : null}
       {site.closing ? <Closing isDark={isDark} site={site} /> : null}
