@@ -20,11 +20,11 @@ const studioFeatures = [
   { icon: Wrench, title: 'More than 50 tools', description: 'Turn on only what you need. Options include a window switcher, menu bar icon hider, calendar and world clocks, drop shelf, app uninstaller, disk space map, colour picker, screen ruler, presenter tools, audio devices and more. Each tool has its own page, settings and shortcuts.' },
 ]
 
-// Features accepted for the next release (2.1). They are in the app's source but not
-// yet in the public installer; drop `badge` and move them into features on release.
-const nextRelease = 'Coming in 2.1'
+// Highlights of the latest release (2.1). When the next release ships, fold these into
+// features and point `latest` at the new highlights.
+const latestRelease = 'New in 2.1'
 
-const upcomingFeatures = [
+const latestFeatures = [
   { icon: Command, title: 'Command Palette', description: 'Press Control–Option–Command–Space to search every tool, switch, window action, app and settings page. Arrow keys move, Return runs, ← and → turn a switch off or on, and Tab changes scope.' },
   { icon: Presentation, title: 'Presentation Mode', description: 'One shortcut, Control–Option–Command–P, for drawing, spotlight and zoom. Hold ⌥ for colours, ⌃ for shapes, ⇧ for a spotlight and ⌘ for a zoom lens, and scroll to resize them.' },
   { icon: ToggleRight, title: 'Quick Switches', description: 'A menu bar icon with one-click switches for Dark Mode, desktop icons, hidden files, Keep Awake, Night Shift, Bluetooth, mic mute, audio devices, lock and more. Choose which switches appear.' },
@@ -68,24 +68,24 @@ export const appSwitch = {
     ctaNote: `Version ${version} · Apple silicon · macOS 13 or later`,
     heroShot: '/app-switch/editor.png',
     heroShotAlt: 'App Switch shortcut editor with Right Command and K assigned to Notes',
-    announcement: { label: '2.1', text: 'Command Palette, Power Tweaks and more', href: '#coming-next' },
+    announcement: { label: 'New', text: '2.1 adds Command Palette, Power Tweaks and more', href: '#whats-new' },
     sneakPeek: {
       label: 'App Switch sneak peek',
       interval: 5200,
-      badgeShort: '2.1',
+      badgeShort: 'New',
       scenes: [
         { id: 'shortcuts', label: 'App shortcuts', title: 'Open Notes', visual: 'image', image: '/app-switch/editor.png', keys: ['Right ⌘', 'K'], caption: 'Give each side of the keyboard its own apps. Tap Right Command and K to launch, focus or hide Notes.' },
         { id: 'gestures', label: 'Gestures', title: 'Snap left', visual: 'gesture', gesture: 'Three-finger tap', window: 'Safari', caption: 'Map trackpad taps and swipes, Magic Mouse gestures and extra mouse buttons to apps, windows and shortcuts.' },
         { id: 'windows', label: 'Window snapping', title: 'Halves, thirds and corners', visual: 'snap', keys: ['⌃', '⌥', '←'], windows: ['Notes', 'Calendar'], caption: 'Snap windows into halves, corners or thirds, move them between displays, and save your own layouts.' },
         { id: 'capture', label: 'Capture Studio', title: 'Capture and annotate', visual: 'image', image: '/app-switch/capture-editor.png', caption: 'Capture an area, window or screen, then add arrows, text, counters and blur, or record to MP4 or GIF.' },
         { id: 'tools', label: '50+ tools', title: 'Every tool has its own page', visual: 'image', image: '/app-switch/tools.png', caption: 'Turn on clipboard history, snippets, timers, System Stats, a window switcher and more. Each tool stays off until you want it.' },
-        { id: 'palette', label: 'Command Palette', badge: nextRelease, title: 'Run anything', visual: 'palette', query: 'mode', scope: 'All', results: [
+        { id: 'palette', label: 'Command Palette', badge: latestRelease, title: 'Run anything', visual: 'palette', query: 'mode', scope: 'All', results: [
           { icon: Moon, label: 'Dark Mode', hint: 'Switch · ← →' },
           { icon: Presentation, label: 'Presentation Mode', hint: '⌃⌥⌘P' },
           { icon: Power, label: 'Low Power Mode', hint: 'Switch' },
         ], caption: 'Press Control–Option–Command–Space to search and run every tool, switch, window action and app.' },
-        { id: 'presentation', label: 'Presentation Mode', badge: nextRelease, title: 'Draw, spotlight and zoom', visual: 'presentation', modifiers: ['⌥ Colours', '⌃ Shapes', '⇧ Spotlight', '⌘ Zoom'], caption: 'One shortcut for drawing, a spotlight and a zoom lens. Hold a modifier to switch, and scroll to resize.' },
-        { id: 'switches', label: 'Quick Switches', badge: nextRelease, title: 'One click from the menu bar', visual: 'switches', tiles: [
+        { id: 'presentation', label: 'Presentation Mode', badge: latestRelease, title: 'Draw, spotlight and zoom', visual: 'presentation', modifiers: ['⌥ Colours', '⌃ Shapes', '⇧ Spotlight', '⌘ Zoom'], caption: 'One shortcut for drawing, a spotlight and a zoom lens. Hold a modifier to switch, and scroll to resize.' },
+        { id: 'switches', label: 'Quick Switches', badge: latestRelease, title: 'One click from the menu bar', visual: 'switches', tiles: [
           { icon: Moon, label: 'Dark Mode', on: true },
           { icon: Coffee, label: 'Keep Awake', on: true },
           { icon: Monitor, label: 'Desktop Icons' },
@@ -96,13 +96,13 @@ export const appSwitch = {
           { icon: Bluetooth, label: 'Bluetooth' },
           { icon: Lock, label: 'Lock Screen' },
         ], caption: 'Toggle Dark Mode, Keep Awake, desktop icons, Night Shift, Bluetooth and more from one menu bar icon.' },
-        { id: 'tweaks', label: 'Power Tweaks', badge: nextRelease, title: 'Fix the small things', visual: 'tweaks', rows: [
+        { id: 'tweaks', label: 'Power Tweaks', badge: latestRelease, title: 'Fix the small things', visual: 'tweaks', rows: [
           { icon: FolderOpen, label: 'Finder Tweaks', detail: '⌘X then ⌘V moves files', on: true },
           { icon: ShieldCheck, label: 'Quit Guard', detail: 'Press ⌘Q twice to quit', on: true },
           { icon: Keyboard, label: 'Keyboard & Pointer', detail: 'Caps Lock as a ⌃⌥⇧⌘ Hyper key', on: true },
           { icon: AppWindow, label: 'Dock Tweaks', detail: 'Click the front app’s icon to hide it' },
         ], caption: 'Optional macOS fixes for Finder, window buttons, the Dock, quitting and the keyboard, each off until you turn it on.' },
-        { id: 'links', label: 'Browser Picker', badge: nextRelease, title: 'Open links where you want', visual: 'picker', source: 'Slack', host: 'github.com', link: 'https://github.com/team/project/pull/42', browsers: [
+        { id: 'links', label: 'Browser Picker', badge: latestRelease, title: 'Open links where you want', visual: 'picker', source: 'Slack', host: 'github.com', link: 'https://github.com/team/project/pull/42', browsers: [
           { name: 'Chrome', detail: 'Work', color: '#4285f4' },
           { name: 'Edge', detail: 'Personal', color: '#0ea5a4' },
           { name: 'Safari', color: '#1f8ef1' },
@@ -141,12 +141,12 @@ export const appSwitch = {
     { icon: ArchiveRestore, title: 'Take your shortcuts along', description: 'Export your assignments as a JSON file. On another Mac, restore the whole library or merge it and review conflicts individually.' },
   ],
   upcoming: {
-    id: 'coming-next',
-    label: nextRelease,
-    badge: nextRelease,
-    title: 'What’s coming next',
-    sub: 'These features are built and arrive in the next update. App Switch 1.5 and later install it from the menu bar with Check for Updates…',
-    features: upcomingFeatures,
+    id: 'whats-new',
+    label: latestRelease,
+    badge: latestRelease,
+    title: 'What’s new in 2.1',
+    sub: 'Already using App Switch 1.5 or later? Choose Check for Updates… from the menu bar icon to install it.',
+    features: latestFeatures,
   },
   toolCatalog: {
     id: 'tools',
@@ -161,11 +161,11 @@ export const appSwitch = {
       { icon: Timer, name: 'Keep Awake & Timers', description: 'Stop the Mac sleeping for a while, run countdowns and Pomodoro rounds, and set alarms.', tools: ['Keep Awake', 'Countdown', 'Pomodoro', 'Alarms'] },
       { icon: Monitor, name: 'Screen', description: 'Pick colours, read text, measure and pin what is on screen.', tools: ['Colour Picker', 'Text from Screen', 'Screenshot', 'Screen Ruler', 'Float Window'] },
       { icon: Files, name: 'Files', description: 'Park dragged files, remove apps cleanly, see what fills the disk and convert files.', tools: ['Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
-      { icon: Presentation, name: 'Presenting', description: 'Show keys and clicks, spotlight or zoom the pointer, draw on screen and mirror the camera.', tools: ['Keystrokes & Clicks', 'Spotlight, Draw & Zoom', 'Camera Mirror'] },
+      { icon: Presentation, name: 'Presenting', description: 'Show keys and clicks, draw on screen, spotlight or zoom the pointer, and mirror the camera.', tools: ['Keystrokes & Clicks', 'Presentation Mode', 'Camera Mirror'] },
       { icon: Settings2, name: 'System', description: 'One-shortcut switches for the things you dig through menus for.', tools: ['Dark Mode', 'Desktop Icons', 'Hidden Files', 'Quit All Apps', 'Force Quit', 'Keyboard Cleaning', 'Lock Screen', 'Sleep Display', 'Eject All Disks', 'Empty Trash', 'Focus Blocker'] },
       { icon: Speaker, name: 'Sound & Devices', description: 'Microphone, speakers, Bluetooth, displays, scrolling and accessory batteries.', tools: ['Microphone Mute', 'Audio Devices', 'Bluetooth Connect', 'Night Shift & Brightness', 'External Displays', 'Scroll Direction', 'Accessory Battery'] },
-      { icon: Zap, name: 'Power Tweaks', badge: nextRelease, description: 'Small fixes for Finder, window buttons, the Dock, quitting, the keyboard, screenshots and Downloads.', tools: ['Finder Tweaks', 'Window Buttons', 'Dock Tweaks', 'Quit Guard', 'App Helpers', 'Keyboard & Pointer', 'Clipboard Cleaner', 'Screenshot Tweaks', 'Sound Tweaks', 'Downloads Tidy', 'System Extras'] },
-      { icon: Globe, name: 'Command & Links', badge: nextRelease, description: 'Search and run everything from one shortcut, flip switches from the menu bar, and choose where links open.', tools: ['Command Palette', 'Quick Switches', 'Presentation Mode', 'Browser Picker'] },
+      { icon: Zap, name: 'Power Tweaks', badge: 'New', description: 'Small fixes for Finder, window buttons, the Dock, quitting, the keyboard, screenshots and Downloads.', tools: ['Finder Tweaks', 'Window Buttons', 'Dock Tweaks', 'Quit Guard', 'App Helpers', 'Keyboard & Pointer', 'Clipboard Cleaner', 'Screenshot Tweaks', 'Sound Tweaks', 'Downloads Tidy', 'System Extras'] },
+      { icon: Globe, name: 'Command & Links', badge: 'New', description: 'Search and run everything from one shortcut, flip switches from the menu bar, and choose where links open.', tools: ['Command Palette', 'Quick Switches', 'Browser Picker'] },
     ],
   },
   howItWorksTitle: 'Set up a gesture',
@@ -178,6 +178,17 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.1 · Command Palette, Power Tweaks and Browser Picker', blocks: [
+        { p: 'December 13, 2026 · Build 16' },
+        { ul: [
+          ...latestFeatures.map(({ title, description }) => `${title}. ${description}`),
+          'Capture Studio can have its own menu bar icon with every capture and recording action and a live recording timer.',
+          'Keystrokes & Clicks can ring the pointer in a colour and size you choose.',
+          'Click a tool group in the sidebar for one page with an Enable switch, its menu bar options and every tool’s settings. Turning a group off silences its shortcuts, menus and icons.',
+          'Clipboard History has a new three-pane browser with categories, a preview card and a shortcut bar.',
+        ] },
+        { p: 'Presentation Mode replaces Spotlight, Draw & Zoom, and those shortcuts still work. Power Tweaks are off until you turn them on, and turning the group off undoes every change. Browser Picker asks macOS to make App Switch the default browser, and turning it off gives links back to your previous browser.' },
+      ] },
       { heading: 'Version 2.0 · Capture Studio and more than 50 tools', blocks: [
         { p: 'December 9, 2026 · Build 15' },
         { ul: [
