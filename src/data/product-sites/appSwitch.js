@@ -1,6 +1,6 @@
 import { AppWindow, ArchiveRestore, Bluetooth, Camera, ClipboardList, Coffee, Command, EyeOff, Files, FolderOpen, Gauge, Globe, Hand, Keyboard, Link, Lock, MenuSquare, MicOff, Monitor, Moon, Mouse, MousePointer2, PanelBottom, PanelsTopLeft, PenTool, Power, Presentation, Settings2, ShieldCheck, Speaker, Sunset, Timer, ToggleRight, Video, Wrench, Zap } from 'lucide-react'
 
-const downloadUrl = '/app-switch/downloads/App-Switch-2.0-arm64.dmg'
+const downloadUrl = '/app-switch/downloads/App-Switch-2.1-arm64.dmg'
 const version = downloadUrl.match(/App-Switch-([\d.]+)-arm64\.dmg$/)[1]
 const releasesPath = '/app-switch/releases'
 
