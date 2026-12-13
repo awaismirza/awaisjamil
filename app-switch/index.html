@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/app-switch/kit/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="/app-switch/kit/layout/layout.css">
 <link rel="stylesheet" href="/app-switch/kit/icons/icon.css">
+<link rel="stylesheet" href="/app-switch/deck-hero.css">
 <style>
 :root {
   /* the App Switch Deck palette (Sources/DeckTheme.swift in the app): dark ground, lime accent;
@@ -91,8 +92,7 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
   .as-page .ui-toggles { width: 100%; max-width: none; border: 1px solid var(--u-line); box-shadow: none; }
   .as-keys { display: inline-flex; gap: 3px; }
   .as-keys kbd { font: 500 12px/1 var(--font-text); padding: 4px 6px; border-radius: 5px; border: 1px solid var(--u-line); background: var(--u-bg); color: var(--u-ink); }
-  /* hero: the palette on its lit ground */
-  .hero__media .stage { position: absolute; inset: 0; }
+  /* hero: the live Deck on its lit ground (deck-hero.css) */
   /* tabs tour screens */
   .as-snap { position: absolute; inset: 56px 0 0 56px; border-radius: 12px 0 0 0; background: var(--u-bg); border: 1px solid var(--u-border); border-right: 0; border-bottom: 0; box-shadow: var(--u-shadow); padding: 16px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 12px; }
   .as-snap__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--u-muted); }
@@ -177,37 +177,14 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
 <main id="top">
   <section class="hero hero--split bg-topglow" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+      <div class="hero__text span-4">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Version %AS_VERSION% for Apple silicon, macOS 13 or later</p>
         <h1 id="hero-h">Keyboard shortcuts and 74 tools for your Mac</h1>
         <p class="hero__lead">Open any app with one key, snap windows, capture and record the screen, and turn on only the tools you use, from clipboard history to Keep Awake.</p>
         <div class="btn-row"><a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#catalogue">See all 74 tools</a></div>
       </div>
-      <div class="hero__media frame--lit span-6 start-7">
-        <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:540px;--ax:max(24px, 50% - 270px);--ay:56px;--ay-sm:24px" data-ui-loop>
-          <div class="ui ui-panel ui-search" data-ui="search" role="img" aria-label="App Switch Command Palette searching for mode and listing Presentation Mode, Dark Mode, Low Power Mode and other tools and switches">
-            <div class="ui-search__field">
-              <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-              <span class="ui-search__q"><span data-search-q>mode</span><i class="ui-search__caret"></i></span>
-              <kbd class="ui-search__kbd">⌃⌥⌘ Space</kbd>
-            </div>
-            <div class="ui-search__group">Tools and switches</div>
-            <ul class="ui-search__list" data-search-list>
-              <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 12.5 11 4.5l1.5 1.5-8 8H3z"/></svg></span><span class="ui-search__t">Presentation <b>Mode</b></span><span class="ui-search__m">⌃⌥⌘P</span></li>
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11"/></svg></span><span class="ui-search__t">Dark <b>Mode</b></span><span class="ui-search__m">Switch</span></li>
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5v11M12 2.5v11M4 8h8"/></svg></span><span class="ui-search__t">Low Power <b>Mode</b></span><span class="ui-search__m">System Extras</span></li>
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 6h8v4a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z"/><path d="M11.5 7h1a1.5 1.5 0 0 1 0 3h-1"/></svg></span><span class="ui-search__t">Keep Awake for 1 Hour</span><span class="ui-search__m">Keep Awake</span></li>
-            </ul>
-            <div class="ui-search__group">Windows and apps</div>
-            <ul class="ui-search__list">
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M8 3.5v9"/></svg></span><span class="ui-search__t">Left Half</span><span class="ui-search__m">⌃⌥←</span></li>
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M5 6h6v4H5z"/></svg></span><span class="ui-search__t">Isolate Front Window</span><span class="ui-search__m">Window Buttons</span></li>
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h8v11H4z"/><path d="M6 6h4M6 9h4"/></svg></span><span class="ui-search__t">Open Clipboard History</span><span class="ui-search__m">⌃⌥⌘V</span></li>
-              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Start or Stop Pomodoro</span><span class="ui-search__m">Pomodoro</span></li>
-            </ul>
-            <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>&larr;</kbd><kbd>&rarr;</kbd> switch off or on</span></div>
-          </div>
-        </div></div>
+      <div class="hero__media frame--lit deck-hero span-8 start-5" data-deck-hero>
+        <img class="dk-still" src="/app-switch/deck.jpg" alt="The App Switch Deck: a keyboard with each app shortcut on its key, the selected key's apps, and the Live column with a Pomodoro and the tools that are on" width="2400" height="1305" fetchpriority="high">
       </div>
     </div></div>
   </section>
@@ -576,6 +553,7 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
 </nav>
 
 <script type="module" src="/app-switch/kit/system.js"></script>
+<script defer src="/app-switch/deck-hero.js"></script>
 <script type="module" src="/app-switch/kit/motion/motion.js"></script>
 <script type="module" src="/app-switch/kit/layout/layout.js"></script>
 </body>
