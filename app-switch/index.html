@@ -7,11 +7,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>App Switch: keyboard shortcuts and 68 tools for your Mac</title>
+<title>App Switch: keyboard shortcuts and 74 tools for your Mac</title>
 <meta name="description" content="Open apps with one key, snap windows, capture and record the screen, and add clipboard history, Keep Awake, a command palette and 60 more menu bar tools.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="App Switch: keyboard shortcuts and 68 tools for your Mac">
-<meta property="og:description" content="One key for every app, window snapping, Capture Studio and 68 optional menu bar tools for Mac.">
+<meta property="og:title" content="App Switch: keyboard shortcuts and 74 tools for your Mac">
+<meta property="og:description" content="One key for every app, window snapping, Capture Studio and 74 optional menu bar tools for Mac.">
 <meta property="og:image" content="https://awaisjamil.com/app-switch/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/app-switch/icon.png" type="image/png">
@@ -107,6 +107,11 @@
   .as-num { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font: 500 12px/1 var(--font-text); background: var(--u-line); color: var(--u-ink); }
   .as-shot { position: absolute; left: 56px; top: 56px; width: 640px; max-width: none; border-radius: 12px 0 0 0; box-shadow: var(--u-shadow); }
   #shortcuts .frame--split { aspect-ratio: 1 / 1; }
+  /* the Deck: words on the left, the main window screenshot on the right */
+  #deck .deck__grid { align-items: center; }
+  #deck .deck__text { display: flex; flex-direction: column; gap: var(--s-6); }
+  #deck .deck__frame { padding: clamp(10px, 1.6vw, 24px); }
+  #deck .deck__shot { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: var(--u-shadow); }
   @media (max-width: 1023px) { #shortcuts .frame--split { aspect-ratio: 4 / 3; } }
   /* features: the captures 2x2 */
   #capture .panel { --p-h: 300px; }
@@ -171,9 +176,9 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Version %AS_VERSION% for Apple silicon, macOS 13 or later</p>
-        <h1 id="hero-h">Keyboard shortcuts and 68 tools for your Mac</h1>
+        <h1 id="hero-h">Keyboard shortcuts and 74 tools for your Mac</h1>
         <p class="hero__lead">Open any app with one key, snap windows, capture and record the screen, and turn on only the tools you use, from clipboard history to Keep Awake.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#catalogue">See all 68 tools</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#catalogue">See all 74 tools</a></div>
       </div>
       <div class="hero__media frame--lit span-6 start-7">
         <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:540px;--ax:max(24px, 50% - 270px);--ay:56px;--ay-sm:24px" data-ui-loop>
@@ -202,6 +207,22 @@
         </div></div>
       </div>
     </div></div>
+  </section>
+
+  <section class="section" id="deck" aria-labelledby="deck-h">
+    <div class="wrap">
+      <div class="grid grid--top deck__grid">
+        <div class="span-4 deck__text">
+          <div class="section-head"><h2 id="deck-h">Your keyboard is the home screen. <span class="muted">Every app shortcut sits on its key.</span></h2></div>
+          <div class="stack-2"><h3>Drag an app onto a key</h3><p>Running apps without a shortcut wait in a tray under the keyboard. Drop one on a key and confirm the combination.</p></div>
+          <div class="stack-2"><h3>Try your keys</h3><p>Press any combination to see what it opens before you use it. Nothing opens while you try.</p></div>
+          <div class="stack-2"><h3>Timers stay in view</h3><p>A running Pomodoro or countdown sits beside the keyboard with its controls. Focus gives the Pomodoro a full page.</p></div>
+        </div>
+        <div class="frame frame--lit deck__frame span-8 start-5">
+          <img loading="lazy" class="deck__shot" src="/app-switch/deck.jpg" alt="The App Switch Deck in dark mode: a keyboard with each app shortcut on its key and left and right modifiers drawn apart, the selected key's apps with their switches, the Live column with Start a Pomodoro and the tools that are on, and the 16 tool groups below" width="2400" height="1305">
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="shortcuts" aria-labelledby="shortcuts-h">
@@ -262,7 +283,7 @@
     <div class="wrap">
       <div class="grid grid--top">
         <h2 class="span-5" id="tools-h">Every tool has its own page</h2>
-        <p class="span-6 start-7">Pick a group in the sidebar, turn on a tool and give it a shortcut. Turn the group off and its shortcuts, menus and icons go with it. <a class="link" href="#catalogue">See the tool list</a></p>
+        <p class="span-6 start-7">Open Tools, pick a group, turn on a tool and give it a shortcut. Turn the group off and its shortcuts, menus and icons go with it. <a class="link" href="#catalogue">See the tool list</a></p>
       </div>
       <div class="ui app fill" role="img" aria-label="App Switch settings: the Power Tweaks group with Finder Tweaks open and its options switched on" data-ui-pause-host>
         <div class="app__pane app__pane--list">
@@ -338,19 +359,19 @@
     <div class="wrap">
       <div class="grid">
       <div class="span-6" data-moment="liquid-type" data-moment-opts='{"strength": 0.9}'>
-        <h2 class="mo-lt__type t-h1" id="statement-h" style="font-size: clamp(44px, 6vw, 96px); line-height: 1.02; max-width: 14ch">Each of the 68 tools stays off until you turn it on.</h2>
-        <p class="t-lead measure" style="margin-top: var(--s-6)">Nothing runs in the background that you did not choose, and none of the tools has a shortcut until you give it one. Clipboard History, Snippets, System Stats, Drop Shelf, Colour Picker, Quick Notes and the rest wait in the sidebar.</p>
+        <h2 class="mo-lt__type t-h1" id="statement-h" style="font-size: clamp(44px, 6vw, 96px); line-height: 1.02; max-width: 14ch">Each of the 74 tools stays off until you turn it on.</h2>
+        <p class="t-lead measure" style="margin-top: var(--s-6)">Nothing runs in the background that you did not choose, and none of the tools has a shortcut until you give it one. Clipboard History, Snippets, System Stats, Drop Shelf, Colour Picker, Side Notes and the rest wait on the Tools page.</p>
       </div>
       <div class="span-6 start-7 as-on frame--lit">
-        <ul class="ui as-menu as-on__list" role="img" aria-label="Five of the 68 App Switch tools turned on, each with its shortcut or menu bar place; 61 stay off">
-          <li class="as-on__head"><span>Turned on</span><span>5 of 68</span></li>
+        <ul class="ui as-menu as-on__list" role="img" aria-label="Five of the 74 App Switch tools turned on, each with its shortcut or menu bar place; 69 stay off">
+          <li class="as-on__head"><span>Turned on</span><span>5 of 74</span></li>
           <li><span>Command Palette</span><span>⌃⌥⌘Space</span></li>
           <li><span>Clipboard History</span><span>⌃⌥⌘V</span></li>
           <li><span>Presentation Mode</span><span>⌃⌥⌘P</span></li>
           <li><span>Keep Awake</span><span>Menu bar</span></li>
           <li><span>System Stats</span><span>Menu bar</span></li>
           <li class="as-menu__sep"></li>
-          <li class="as-on__off"><span>63 more tools</span><span>Off</span></li>
+          <li class="as-on__off"><span>69 more tools</span><span>Off</span></li>
         </ul>
       </div>
       </div>
@@ -430,13 +451,15 @@
 
   <section class="section ground-surface" id="catalogue" style="--hm: 2" aria-labelledby="catalogue-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
-      <div class="section-head"><h2 id="catalogue-h">All 68 tools in 14 groups</h2></div>
+      <div class="section-head"><h2 id="catalogue-h">All 74 tools in 16 groups</h2></div>
       <div class="catalogue grid">
         <div class="span-3 catalogue__col">
           <div class="catalogue__group"><p class="catalogue__label">Command Palette</p><ul><li>Command Palette</li><li>Quick Switches</li><li>Presentation Mode</li></ul></div>
-          <div class="catalogue__group"><p class="catalogue__label">Capture Studio</p><ul><li>Capture</li><li>Screen Recording</li><li>Scrolling Capture</li><li>History &amp; Pins</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Capture Studio</p><ul><li>Capture</li><li>Screen Recording</li><li>Scrolling Capture</li><li>History &amp; Pins</li><li>Clip Prep</li></ul></div>
           <div class="catalogue__group"><p class="catalogue__label">Clipboard &amp; Text</p><ul><li>Clipboard History</li><li>Snippets</li><li>Text Case</li><li>QR Code</li><li>Translate Selection</li><li>Dictation &amp; Transcription</li></ul></div>
           <div class="catalogue__group"><p class="catalogue__label">Links</p><ul><li>Browser Picker</li><li>Link Rules</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Quick Utilities</p><ul><li>Quick Math</li><li>Data Workbench</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Side Notes</p><ul><li>Side Notes</li></ul></div>
         </div>
         <div class="span-3 catalogue__col">
           <div class="catalogue__group"><p class="catalogue__label">Windows &amp; Apps</p><ul><li>Window Switcher</li><li>Tile Switcher</li><li>Window Layouts</li><li>Dim Background</li><li>Shortcut Cheat Sheet</li></ul></div>
@@ -445,7 +468,7 @@
           <div class="catalogue__group"><p class="catalogue__label">Screen</p><ul><li>Colour Picker</li><li>Text from Screen</li><li>Screenshot</li><li>Screen Ruler</li><li>Float Window</li></ul></div>
         </div>
         <div class="span-3 catalogue__col">
-          <div class="catalogue__group"><p class="catalogue__label">Files</p><ul><li>Drop Shelf</li><li>App Uninstaller</li><li>Disk Space Map</li><li>Image &amp; PDF Converter</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Files</p><ul><li>Drop Shelf</li><li>App Uninstaller</li><li>Disk Space Map</li><li>Image &amp; PDF Converter</li><li>ZIP Browser</li><li>Batch Renamer</li></ul></div>
           <div class="catalogue__group"><p class="catalogue__label">Presenting</p><ul><li>Keystrokes &amp; Clicks</li><li>Camera Mirror</li><li>Focus Blocker</li></ul></div>
           <div class="catalogue__group"><p class="catalogue__label">System</p><ul><li>Dark Mode</li><li>Desktop Icons</li><li>Hidden Files</li><li>Quit All Apps</li><li>Force Quit</li><li>Keyboard Cleaning</li><li>Lock Screen</li><li>Sleep Display</li><li>Eject All Disks</li><li>Empty Trash</li></ul></div>
         </div>
@@ -463,7 +486,7 @@
         <div class="span-3 stack-4">
           <img loading="lazy" class="pricing__icon" src="/app-switch/icon.png" alt="The App Switch app icon" width="96" height="96">
           <h2 id="pricing-h">Pricing</h2>
-          <p>Every plan includes all 68 tools, Capture Studio, window snapping, gestures and updates inside the app.</p>
+          <p>Every plan includes all 74 tools, Capture Studio, window snapping, gestures and updates inside the app.</p>
           <p><a class="link" href="/app-switch/releases">Read the version history</a></p>
         </div>
         <article class="card card--plan span-4 start-5">
@@ -531,8 +554,8 @@
           <a class="nav__logo" href="#top"><img loading="lazy" src="/app-switch/icon.png" alt="" width="28" height="28">App Switch</a>
           <p class="footer__lede">Shortcuts and tools for the Mac.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Shortcuts</h3><ul><li><a href="#shortcuts">Apps and windows</a></li><li><a href="#statement">How tools work</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#tools">Tool pages</a></li><li><a href="#catalogue">All 68 tools</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Shortcuts</h3><ul><li><a href="#deck">The Deck</a></li><li><a href="#shortcuts">Apps and windows</a></li><li><a href="#statement">How tools work</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#tools">Tool pages</a></li><li><a href="#catalogue">All 74 tools</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Capture</h3><ul><li><a href="#capture">Capture Studio</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="/app-switch/support">Support</a></li><li><a href="/app-switch/releases">Version history</a></li><li><a href="/app-switch/license/">License Manager</a></li></ul></div>
       </div>

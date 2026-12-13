@@ -137,7 +137,7 @@ export const appSwitch = {
     ...gestureFeatures,
     { icon: Keyboard, title: 'Use either side', description: 'Assign left and right Command, Option, Shift or Control independently. Tap a modifier on its own or pair it with a character key.' },
     { icon: PanelsTopLeft, title: 'Bring an app forward', description: 'Launch a closed app, focus a running app, or tap again to hide it. Choose running-only mode to leave the keypress alone when the app is closed.' },
-    { icon: PanelsTopLeft, title: 'Snap and restore windows', description: 'Turn on Windows Snapping in the sidebar. Press Control–Option–← to put one window on the left, then focus another and press Control–Option–→ to place it beside the first. Control–Option–Delete restores the focused window.' },
+    { icon: PanelsTopLeft, title: 'Snap and restore windows', description: 'Open Windows at the top of the App Switch window and turn on Windows Snapping. Press Control–Option–← to put one window on the left, then focus another and press Control–Option–→ to place it beside the first. Control–Option–Delete restores the focused window.' },
     { icon: PanelsTopLeft, title: 'Move a window between displays', description: 'Press Control–Option–Shift–→ for the next display or Control–Option–Shift–← for the previous one. A window that fills the left half of your laptop screen will fill the left half of your external monitor.' },
     { icon: PanelsTopLeft, title: 'Pick a window', description: 'Choose Edit beside an app shortcut and select Show window picker. Press the shortcut while the app is in front, then click a window or use the arrows and Return.' },
     { icon: ArchiveRestore, title: 'Take your shortcuts along', description: 'Export your assignments as a JSON file. On another Mac, restore the whole library or merge it and review conflicts individually.' },
@@ -172,7 +172,7 @@ export const appSwitch = {
   },
   howItWorksTitle: 'Set up a gesture',
   howItWorks: [
-    { title: 'Choose your device', description: 'Open Gestures in the App Switch sidebar. Choose Trackpad, Magic Mouse or Mouse Buttons, then select Add Gesture.' },
+    { title: 'Choose your device', description: 'Open Gestures at the top of the App Switch window. Choose Trackpad, Magic Mouse or Mouse Buttons, then select Add Gesture.' },
     { title: 'Pick it or detect it', description: 'Choose an input from the menu or select Detect and perform it. Add a modifier if you want a separate action for the same gesture.' },
     { title: 'Choose an action', description: 'Open an app, send a keyboard shortcut, move or resize a window, run an Apple Shortcut, open a file or trigger a system action such as Mission Control.' },
   ],
@@ -180,6 +180,19 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.4 · The Deck, Side Notes and Quick Utilities', blocks: [
+        { p: 'December 13, 2026 · Build 19' },
+        { ul: [
+          'A new main window. Deck, Shortcuts, Windows, Gestures, Tools and Focus sit across the top (⌘1–⌘6) in place of the sidebar, and the window reopens on the page you left. Choose Dark, Light or Match System.',
+          'The Deck draws your keyboard with every app shortcut on its key, with left and right modifiers drawn apart. Click a key to see what it opens, drag a running app onto a key to give it a shortcut, or press Try your keys to see what a combination does without opening anything.',
+          'A Live column shows a running Pomodoro or countdown with its controls, and the tools that are quietly on. Focus gives the Pomodoro a full page with an intention, kind of work, round length and today’s sessions.',
+          'Tools lists every group as a pill with a card to turn the whole group on or off. Settings is one page: General, Appearance, Licence, Permissions, Backups and Listening.',
+          'Side Notes. A local notes drawer at the edge of the screen, with folders, Markdown, checklists, images and files, search, labels and a resizable workspace.',
+          'Quick Math and Data Workbench. Calculate and convert units as you type in the Command Palette, and format JSON or encode Base64 in a private window.',
+          'ZIP Browser, Batch Renamer and Clip Prep. Extract chosen entries from a ZIP, rename files with a preview and undo, and trim or compress a video.',
+          'Pomodoro Sessions add an optional menu bar dropdown, notes and a reflection after each session, kept in a local history.',
+        ] },
+      ] },
       { heading: 'Version 2.3 · Tile Switcher', blocks: [
         { p: 'December 13, 2026 · Build 18' },
         { ul: [
@@ -276,9 +289,9 @@ export const appSwitch = {
     intro: 'Get help setting up your first shortcut, moving your library or activating a purchase.',
     checklist: ['Your macOS and App Switch versions', 'For shortcut problems, the app and keys you assigned', 'For purchase problems, the checkout email and purchase date. Keep your activation code and card details private.'],
     faqs: [
-      { q: 'How do I take and annotate a screenshot?', a: 'Open Capture Studio in the Tools sidebar, allow Screen Recording when asked, and set a shortcut for Capture Area or All-in-One. After a capture, use the Quick Access thumbnail to copy, save, pin or choose Annotate. In the editor, press a single key to change tools: V select, R rectangle, F filled rectangle, O ellipse, L line, A arrow, T text, X pixelate, B blur, S spotlight, N counter, P pencil, H highlighter and C crop. 1–8 pick a colour and [ or ] change the size. Done (Command–S) saves to History.' },
+      { q: 'How do I take and annotate a screenshot?', a: 'Open Tools at the top of the App Switch window, choose Capture Studio, allow Screen Recording when asked, and set a shortcut for Capture Area or All-in-One. After a capture, use the Quick Access thumbnail to copy, save, pin or choose Annotate. In the editor, press a single key to change tools: V select, R rectangle, F filled rectangle, O ellipse, L line, A arrow, T text, X pixelate, B blur, S spotlight, N counter, P pencil, H highlighter and C crop. 1–8 pick a colour and [ or ] change the size. Done (Command–S) saves to History.' },
       { q: 'How do I record my screen?', a: 'Open Screen Recording under Capture Studio, choose MP4 or GIF and any audio, keystroke or camera options, then set shortcuts for Record Area or Record Screen. A short countdown runs first. Stop from the red button in the menu bar or your stop shortcut.' },
-      { q: 'How do I turn on a tool?', a: 'Expand a group under Tools in the sidebar and choose the tool. Its page shows the options and shortcuts for that tool. You can also run tools from the Tools menu in the menu bar. Tools stay off and unassigned until you choose them.' },
+      { q: 'How do I turn on a tool?', a: 'Open Tools at the top of the App Switch window, pick a group and choose Open on a tool. Its page shows the options and shortcuts for that tool. You can also run tools from the Tools menu in the menu bar. Tools stay off and unassigned until you choose them.' },
       { q: 'What does the System Stats dropdown show?', a: 'Turn on System Stats under Menu Bar and click the readings in the menu bar. The dropdown shows CPU and memory graphs, the five busiest processes, memory parts and swap, network speeds and your local address, disk space and activity, and on a laptop, battery status, health and cycles.' },
       {"q": "How do I create a custom window layout?", "a": "Open Windows Snapping and choose New Custom Value. Enter a name, X, Y, width and height. X and Y count from the top-left of the focused window’s usable display, in macOS points. Check the preview and optionally record a shortcut. Save, then focus a window and use the shortcut or choose the layout from the menu bar. On a smaller display, App Switch fits the layout inside the usable area."},
       {"q": "Where can I see my assigned shortcuts and gestures?", "a": "Open the App Switch keyboard icon in the menu bar. Running Apps shows saved app shortcuts alongside open apps. Windows Snapping shows assigned actions first, with unassigned actions under More. In Windows Snapping settings, expand More to set an unassigned shortcut. The Mouse Buttons, Magic Mouse and Trackpad menus show saved gestures and the actions they run."},
@@ -286,8 +299,8 @@ export const appSwitch = {
       { q: 'How do I reopen App Switch?', a: 'Choose Open App Switch… from the keyboard icon in the macOS menu bar. Command–W closes settings and leaves hotkeys active. App Switch stays out of the Dock and Command–Tab.' },
       { q: 'How do I update App Switch?', a: 'If you have version 1.4 or earlier, download the current version from the [App Switch overview](/app-switch/), quit App Switch and replace the existing copy in Applications. Your shortcuts and license carry over. From version 1.5, the app checks for updates at launch and daily while running. Choose Check for Updates… from its menu bar icon to check manually. When a newer compatible release is available, choose Download and Relaunch or Later.' },
       { q: 'How do I set up my first shortcut?', a: 'Allow App Switch in System Settings → Privacy & Security → Accessibility. In App Switch, choose a running or installed app and select Set Shortcut. Click the modifier buttons for a tap shortcut, or select Record and press a combination. Save and try it from another app.' },
-      { q: 'How do I set up a gesture?', a: 'Open Gestures in the sidebar and select your device. Choose Add Gesture and pick an input or use Detect. Choose an action, then save. App Switch needs Accessibility access. If a macOS gesture also fires, check your Mouse or Trackpad settings for a conflict.' },
-      { q: 'How do I start using Windows Snapping?', a: 'Open App Switch from the keyboard icon in the menu bar. Select Windows Snapping in the sidebar and turn it on. Allow Accessibility access if prompted. Focus the window you want to arrange. You can try a layout from the Windows Snapping menu before assigning it a shortcut.' },
+      { q: 'How do I set up a gesture?', a: 'Open Gestures at the top of the App Switch window and select your device. Choose Add Gesture and pick an input or use Detect. Choose an action, then save. App Switch needs Accessibility access. If a macOS gesture also fires, check your Mouse or Trackpad settings for a conflict.' },
+      { q: 'How do I start using Windows Snapping?', a: 'Open App Switch from the keyboard icon in the menu bar. Select Windows at the top of the window and turn on Windows Snapping. Allow Accessibility access if prompted. Focus the window you want to arrange. You can try a layout from the Windows Snapping menu before assigning it a shortcut.' },
       { q: 'Which keys snap a window to a half, corner or third?', a: 'Hold Control and Option and press an arrow for the corresponding screen half. For corners, use U and I for top left and top right, or J and K for bottom left and bottom right. D, F and G select the left, centre and right thirds. E, R and T select the left, centre and right two-thirds layouts. The defaults accept Control and Option on either side of the keyboard.' },
       { q: 'How do I move a window to my other monitor?', a: 'With Windows Snapping enabled, focus the window and press Control–Option–Shift–→ for the next display or Control–Option–Shift–← for the previous display. The shortcuts wrap around at either end of your display arrangement. Choose Edit beside Move to Next Display or Move to Previous Display to change the keys. Control–Option–Delete restores the frame from before the first snap or move.' },
       { q: 'How do I undo a snap or change its shortcut?', a: 'Press Control–Option–Delete to return the focused window to its size and position before the first snap in this session. To change a binding, open Windows Snapping and choose Edit beside the action. You can record new keys, clear the binding or choose Reset to Default.' },
