@@ -108,9 +108,9 @@
   .as-shot { position: absolute; left: 56px; top: 56px; width: 640px; max-width: none; border-radius: 12px 0 0 0; box-shadow: var(--u-shadow); }
   #shortcuts .frame--split { aspect-ratio: 1 / 1; }
   /* the Deck: words on the left, the main window screenshot on the right */
-  #deck .deck__grid { align-items: center; }
+  #deck .deck__grid { align-items: center; align-content: center; }
   #deck .deck__text { display: flex; flex-direction: column; gap: var(--s-6); }
-  #deck .deck__frame { padding: clamp(10px, 1.6vw, 24px); }
+  #deck .deck__frame { --ratio: 0px; padding: clamp(10px, 1.6vw, 24px); }
   #deck .deck__shot { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: var(--u-shadow); }
   @media (max-width: 1023px) { #shortcuts .frame--split { aspect-ratio: 4 / 3; } }
   /* features: the captures 2x2 */
