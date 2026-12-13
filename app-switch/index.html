@@ -93,6 +93,9 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
   .as-keys { display: inline-flex; gap: 3px; }
   .as-keys kbd { font: 500 12px/1 var(--font-text); padding: 4px 6px; border-radius: 5px; border: 1px solid var(--u-line); background: var(--u-bg); color: var(--u-ink); }
   /* hero: the live Deck on its lit ground (deck-hero.css) */
+  /* the hero hugs its content and the Deck section follows closely, so no empty screen sits between them */
+  main > .hero { height: auto; min-height: 0; padding-bottom: var(--s-7, 48px); }
+  main > #deck { height: auto; padding-top: var(--s-7, 48px); }
   /* tabs tour screens */
   .as-snap { position: absolute; inset: 56px 0 0 56px; border-radius: 12px 0 0 0; background: var(--u-bg); border: 1px solid var(--u-border); border-right: 0; border-bottom: 0; box-shadow: var(--u-shadow); padding: 16px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 12px; }
   .as-snap__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--u-muted); }
