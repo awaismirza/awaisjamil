@@ -14,7 +14,7 @@
 .dk-cap { font: 600 9.5px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
 .dk-bar { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
 .dk-brand { display: flex; align-items: center; gap: 8px; font: 700 14px/1 var(--font-display); }
-.dk-brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--acc); color: var(--acc-ink); display: grid; place-items: center; font: 700 12px/1 system-ui; font-style: normal; }
+.dk-brand img { width: 24px; height: 24px; display: block; }
 .dk-pills { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
 .dk-pills > * { padding: 5px 11px; border-radius: 999px; color: var(--mut); font-weight: 500; }
 .dk-pills b { background: var(--tx); color: var(--bg); font-weight: 600; }
@@ -125,10 +125,6 @@
 @keyframes dk-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .dk *, .dk *::after { animation: none !important; transition: none !important; } }
 /* the frame: the Deck sits on the lit ground, the still screenshot until the script runs */
-.hero--split .hero__media.deck-hero { display: flex; align-items: center; height: auto; align-self: center; padding: clamp(12px, 2.4vw, 40px); }
+.hero--split .hero__media.deck-hero { display: flex; align-items: center; height: auto; align-self: start; padding: clamp(12px, 2.4vw, 40px); }
 @media (max-width: 1023px) { .hero--split .hero__media.deck-hero { flex: none; align-self: stretch; } }
 .deck-hero .dk-still { width: 100%; height: auto; border-radius: 12px; display: block; }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .hero__grid > .hero__text { grid-column: 1 / span 5; }
-  .hero__grid > .deck-hero { grid-column: 6 / span 7; }
-}

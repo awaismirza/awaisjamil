@@ -42,7 +42,7 @@
   dk.setAttribute('aria-label', 'A working model of the App Switch Deck. Click a key to see what it opens, press Try your keys and type a combination, or drag Firefox or Brave onto a key.');
   dk.innerHTML = `
     <div class="dk-bar">
-      <span class="dk-brand"><i>⌘</i>App Switch</span>
+      <span class="dk-brand"><img src="/app-switch/icon.png" alt="" width="24" height="24">App Switch</span>
       <span class="dk-pills"><b>Deck</b><span>Shortcuts</span><span>Windows</span><span>Gestures</span><span>Tools</span><span>Focus</span></span>
       <span class="dk-listen"><i></i>Listening</span>
     </div>
@@ -91,6 +91,7 @@
       b.style.setProperty('--w', w);
       b.dataset.code = code || codeOf(label) || '';
       if (!cls || !cls.includes('mod')) b.dataset.key = label;
+      else b.setAttribute('aria-label', ({ Tab: 'Tab', Caps: 'Caps Lock', Return: 'Return', fn: 'Function', '': 'Space bar', '← →': 'Arrow keys', '⇧': 'Shift', '⌃': 'Control', '⌥': 'Option', '⌘': 'Command' })[label] + (side === 'L' ? ', left' : side === 'R' ? ', right' : ''));
       b.innerHTML = `<span class="dk-key__l">${esc(label)}${side ? `<sub>${side}</sub>` : ''}</span><span class="dk-key__a"></span><i class="dk-key__dot"></i>`;
       if (label === '⇧' && side === 'R') b.dataset.combos = '';
       if (label === '⌘' && side === 'R') b.dataset.combos = '';
@@ -296,7 +297,15 @@
   const still = host.querySelector('.dk-still');
   host.appendChild(fit);
   if (still) still.remove();
-  const size = () => { const k = Math.min(1, fit.clientWidth / W); dk.style.transform = `scale(${k})`; fit.style.height = dk.offsetHeight * k + 'px'; };
+  // On a phone the Deck is too small to tap: it plays as a picture and takes no taps.
+  const size = () => {
+    const k = Math.min(1, fit.clientWidth / W);
+    dk.style.transform = `scale(${k})`; fit.style.height = dk.offsetHeight * k + 'px';
+    const small = fit.clientWidth < 640;
+    fit.inert = small;
+    if (small) { fit.setAttribute('role', 'img'); fit.setAttribute('aria-label', 'The App Switch Deck: a keyboard with each app shortcut on its key, the selected key\'s apps, and the Live column'); }
+    else { fit.removeAttribute('role'); fit.removeAttribute('aria-label'); }
+  };
   new ResizeObserver(size).observe(fit); size();
 
   if (!reduce) {

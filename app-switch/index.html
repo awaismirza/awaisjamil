@@ -111,7 +111,7 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
   .as-shot { position: absolute; left: 56px; top: 56px; width: 640px; max-width: none; border-radius: 12px 0 0 0; box-shadow: var(--u-shadow); }
   #shortcuts .frame--split { aspect-ratio: 1 / 1; }
   /* the Deck: words on the left, the main window screenshot on the right */
-  #deck .deck__grid { align-items: center; align-content: center; }
+  #deck .deck__grid { align-items: start; }
   #deck .deck__text { display: flex; flex-direction: column; gap: var(--s-6); }
   #deck .deck__frame { --ratio: 0px; padding: clamp(10px, 1.6vw, 24px); }
   #deck .deck__shot { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: var(--u-shadow); }
@@ -177,13 +177,13 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
 <main id="top">
   <section class="hero hero--split bg-topglow" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-4">
+      <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Version %AS_VERSION% for Apple silicon, macOS 13 or later</p>
         <h1 id="hero-h">Keyboard shortcuts and 74 tools for your Mac</h1>
         <p class="hero__lead">Open any app with one key, snap windows, capture and record the screen, and turn on only the tools you use, from clipboard history to Keep Awake.</p>
         <div class="btn-row"><a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#catalogue">See all 74 tools</a></div>
       </div>
-      <div class="hero__media frame--lit deck-hero span-8 start-5" data-deck-hero>
+      <div class="hero__media frame--lit deck-hero span-7 start-6" data-deck-hero>
         <img class="dk-still" src="/app-switch/deck.jpg" alt="The App Switch Deck: a keyboard with each app shortcut on its key, the selected key's apps, and the Live column with a Pomodoro and the tools that are on" width="2400" height="1305" fetchpriority="high">
       </div>
     </div></div>
@@ -429,7 +429,7 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
     </div>
   </section>
 
-  <section class="section ground-surface" id="catalogue" style="--hm: 2" aria-labelledby="catalogue-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+  <section class="section g2 ground-surface" id="catalogue" style="--hm: 2" aria-labelledby="catalogue-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="section-head"><h2 id="catalogue-h">All 74 tools in 16 groups</h2></div>
       <div class="catalogue grid">
