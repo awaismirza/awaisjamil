@@ -180,6 +180,12 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.4.1 · A new icon', blocks: [
+        { p: 'December 13, 2026 · Build 20' },
+        { ul: [
+          'A new app icon: a lime switch in the colours of the Deck. The logo at the top left of the main window is the same icon.',
+        ] },
+      ] },
       { heading: 'Version 2.4 · The Deck, Side Notes and Quick Utilities', blocks: [
         { p: 'December 13, 2026 · Build 19' },
         { ul: [
