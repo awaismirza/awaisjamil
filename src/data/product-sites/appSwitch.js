@@ -180,6 +180,24 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.3 · Tile Switcher', blocks: [
+        { p: 'December 13, 2026 · Build 18' },
+        { ul: [
+          'Tile Switcher. Double-tap Shift, once you turn it on, or use its shortcut to see open windows, apps without windows, browser tabs, pinned files, folders, apps and links, and recently quit apps as one grid of tiles.',
+          'Type to filter every tile. Two or more characters also search file names on your Mac. Arrow keys move, Return opens, and Esc clears the search, then closes.',
+          'Tile sets such as Work and Home each choose their sections and pins. Switch with ⌘1–9, ⌃Tab or a two-finger swipe. A pinned folder can show its 30 newest items.',
+        ] },
+        { p: 'Browser tabs come from Safari and Chromium browsers that are already open, and each browser asks once for Automation permission. Window previews need Screen Recording.' },
+      ] },
+      { heading: 'Version 2.2 · Link Rules and General settings', blocks: [
+        { p: 'December 13, 2026 · Build 17' },
+        { ul: [
+          'Link Rules. A link that matches a rule opens straight in the chosen browser or profile. Rules can match sites, text in the link or the app the link came from, and the first match wins. Hold ⇧ while clicking to skip rules.',
+          'General settings. A new page for App Switch’s own settings: version and edition, Open at Login, update checks, Accessibility status, backups and your purchase. Open it from Settings in the sidebar or with ⌘, in the menu bar menu.',
+          'The version now shows at the bottom of the sidebar and in the menu bar menu.',
+          'A tool’s shortcut now brings up only that tool, and the settings window stays behind your other apps. Clipboard History no longer takes focus from the app you are working in.',
+        ] },
+      ] },
       { heading: 'Version 2.1 · Command Palette, Power Tweaks and Browser Picker', blocks: [
         { p: 'December 13, 2026 · Build 16' },
         { ul: [
