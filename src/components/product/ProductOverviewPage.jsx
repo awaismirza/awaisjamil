@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { AnimateIn } from '../AnimateIn.jsx'
 import { Backdrop } from '../fx/Backdrop.jsx'
@@ -648,9 +648,41 @@ function Closing({ site, isDark }) {
   )
 }
 
+// The overview is a standalone page served by the host (app-switch/index.html). A client-side visit
+// loads it in full; the session flag stops a loop where the host serves this app instead.
+function StaticOverview({ site }) {
+  const href = `${site.publicPath}/`
+  const key = `static-overview:${site.slug}`
+  const [failed] = useState(() => {
+    try {
+      return sessionStorage.getItem(key) === window.location.pathname
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    if (failed) return
+    try {
+      sessionStorage.setItem(key, window.location.pathname)
+    } catch {
+      // Storage can be blocked; the reload still works once.
+    }
+    window.location.replace(href)
+  }, [failed, href, key])
+
+  return (
+    <section className="section-shell py-24">
+      <a className="focus-ring underline" href={href}>Open the {site.name} overview</a>
+    </section>
+  )
+}
+
 export function ProductOverviewPage() {
   const site = useOutletContext()
   const isDark = useTheme() === DARK_THEME
+
+  if (site.staticOverview) return <StaticOverview site={site} />
 
   return (
     <>

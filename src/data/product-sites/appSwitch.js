@@ -45,6 +45,8 @@ export const appSwitch = {
   slug: 'app-switch',
   publicPath: '/app-switch',
   directPages: true,
+  // The overview is the standalone page app-switch/index.html; React only hands over to it.
+  staticOverview: true,
   name: 'App Switch',
   category: 'Mac shortcuts, captures and tools',
   icon: '/app-switch/icon.png',

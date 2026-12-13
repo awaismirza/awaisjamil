@@ -1,0 +1,556 @@
+<!doctype html>
+<!-- The App Switch overview, a standalone page built with the design kit in public/app-switch/kit.
+     Vite builds it as its own entry (vite.config.js); the %AS_...% tokens are filled from
+     src/data/product-sites/appSwitch.js at build time, so the download and price stay in one place.
+     The other App Switch pages (releases, support, privacy, terms) stay in the React site. -->
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Switch: keyboard shortcuts and 67 tools for your Mac</title>
+<meta name="description" content="Open apps with one key, snap windows, capture and record the screen, and add clipboard history, Keep Awake, a command palette and 60 more menu bar tools.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="App Switch: keyboard shortcuts and 67 tools for your Mac">
+<meta property="og:description" content="One key for every app, window snapping, Capture Studio and 67 optional menu bar tools for Mac.">
+<meta property="og:image" content="https://awaisjamil.com/app-switch/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/app-switch/icon.png" type="image/png">
+<meta name="theme-color" content="#f7f8fb">
+<link rel="canonical" href="https://awaisjamil.com/app-switch/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app-switch/kit/system.css">
+<link rel="stylesheet" href="/app-switch/kit/ui/cards.css">
+<link rel="stylesheet" href="/app-switch/kit/motion/motion.css">
+<link rel="stylesheet" href="/app-switch/kit/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/app-switch/kit/layout/layout.css">
+<link rel="stylesheet" href="/app-switch/kit/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f8fb; --p-surface: #eef0f7; --p-ink: #161a2e; --p-muted: #626676;
+  --p-accent: #364fbe; --p-accent-ink: #f7f8fb; --p-action: #364fbe; --p-action-ink: #f7f8fb;
+  --p-inv-bg: #161a2e; --p-inv-surface: #23273b; --p-inv-ink: #f7f8fb; --p-inv-muted: #989ca7;
+  --p-inv-accent: #f7f8fb; --p-inv-accent-ink: #161a2e; --p-inv-action: #f7f8fb; --p-inv-action-ink: #161a2e;
+  --font-display: "Gabarito", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="/app-switch/kit/ui/base.css">
+<link rel="stylesheet" href="/app-switch/kit/ui/search/fragment.css">
+<link rel="stylesheet" href="/app-switch/kit/ui/window/fragment.css">
+<link rel="stylesheet" href="/app-switch/kit/ui/toggles/fragment.css">
+<link rel="stylesheet" href="/app-switch/kit/ui/notify/fragment.css">
+<link rel="stylesheet" href="/app-switch/kit/ui/checklist/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/app-switch/kit/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/app-switch/kit/moments/moments.js">
+<link rel="modulepreload" href="/app-switch/kit/moments/lib.js">
+<link rel="modulepreload" href="/app-switch/kit/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="/app-switch/kit/moments/iris-opens/moment.js">
+<!-- page CSS: only inside the visuals, and one --p-h per card group -->
+<style>
+  /* the app frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* the open pane: a tool page as App Switch draws it */
+  .as-page { padding: 20px 24px; display: grid; gap: 16px; align-content: start; }
+  .as-page__head { display: flex; align-items: center; gap: 12px; }
+  .as-page__ico { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--u-accent, #364fbe); color: #fff; flex: none; }
+  .as-page__ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .as-page__title { font-weight: 600; font-size: 16px; }
+  .as-page__sub { font-size: 13px; color: var(--u-muted); }
+  .as-page .ui-toggles { width: 100%; max-width: none; border: 1px solid var(--u-line); box-shadow: none; }
+  .as-keys { display: inline-flex; gap: 3px; }
+  .as-keys kbd { font: 500 12px/1 var(--font-text); padding: 4px 6px; border-radius: 5px; border: 1px solid var(--u-line); background: var(--u-bg); color: var(--u-ink); }
+  /* hero: the palette on its lit ground */
+  .hero__media .stage { position: absolute; inset: 0; }
+  /* tabs tour screens */
+  .as-snap { position: absolute; inset: 56px 0 0 56px; border-radius: 12px 0 0 0; background: var(--u-bg); border: 1px solid var(--u-border); border-right: 0; border-bottom: 0; box-shadow: var(--u-shadow); padding: 16px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 12px; }
+  .as-snap__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--u-muted); }
+  .as-snap__win { border: 1px solid var(--u-line); border-radius: 8px; padding: 12px; display: grid; align-content: start; gap: 8px; background: var(--u-bg); }
+  .as-snap__win b { font-size: 14px; font-weight: 600; color: var(--u-ink); }
+  .as-snap__win i { display: block; height: 8px; border-radius: 4px; background: var(--u-line); }
+  .as-snap__win.is-on { outline: 2px solid var(--u-accent, #364fbe); outline-offset: -2px; }
+  .as-list { position: absolute; inset: 56px 0 0 56px; border-radius: 12px 0 0 0; background: var(--u-bg); border: 1px solid var(--u-border); border-right: 0; border-bottom: 0; box-shadow: var(--u-shadow); padding: 8px 0; margin: 0; list-style: none; }
+  .as-list__head { padding: 8px 16px 12px; font-size: 13px; color: var(--u-muted); display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--u-line); }
+  .as-list__head img { width: 20px; height: 20px; }
+  .as-list li.as-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--u-line); font-size: 14px; color: var(--u-ink); }
+  .as-row img { width: 28px; height: 28px; }
+  .as-row small { display: block; font-size: 12px; color: var(--u-muted); }
+  .as-row.is-sel { background: color-mix(in oklab, var(--u-accent, #364fbe) 10%, transparent); }
+  .as-num { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font: 500 12px/1 var(--font-text); background: var(--u-line); color: var(--u-ink); }
+  .as-shot { position: absolute; left: 56px; top: 56px; width: 640px; max-width: none; border-radius: 12px 0 0 0; box-shadow: var(--u-shadow); }
+  #shortcuts .frame--split { aspect-ratio: 1 / 1; }
+  @media (max-width: 1023px) { #shortcuts .frame--split { aspect-ratio: 4 / 3; } }
+  /* features: the captures 2x2 */
+  #capture .panel { --p-h: 300px; }
+  #capture .panel > img.frame__img { object-fit: cover; object-position: 0 0; }
+  #pricing .pricing__icon { width: 96px; height: 96px; }
+  @media (min-width: 1024px) { #pricing .card--plan { min-height: min(640px, calc(100svh - 200px)); } }
+  /* the menu bar menu (FAQ) */
+  .as-menu { margin-top: var(--s-6); max-width: 340px; padding: 6px; border-radius: 12px; background: var(--u-bg); border: 1px solid var(--u-border); box-shadow: var(--u-shadow); list-style: none; font-size: 14px; }
+  .as-menu li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 10px; border-radius: 6px; color: var(--u-ink); }
+  .as-menu li.is-sel { background: var(--p-action); color: var(--p-action-ink); }
+  .as-menu li.as-menu__sep { padding: 0; margin: 5px 10px; height: 1px; background: var(--u-line); }
+  .as-menu span:last-child { color: inherit; opacity: .7; }
+  #statement .grid { align-items: start; }
+  #statement .as-on { position: relative; display: grid; align-content: center; height: calc(100svh - var(--padt) - var(--padb)); max-height: 708px; padding: var(--s-6); border-radius: var(--r-xl, 24px); }
+  .as-on__list { margin: 0; width: 100%; max-width: none; padding: 10px; font-size: 18px; }
+  .as-on__list li { padding: 18px 18px; }
+  .as-on__head { font-size: 13px; color: var(--u-muted) !important; border-bottom: 1px solid var(--u-line); border-radius: 0 !important; margin-bottom: 6px; }
+  .as-on__off { color: var(--u-muted) !important; }
+  @media (max-width: 1023px) { #statement .as-on { grid-column: 1 / -1; margin-top: var(--s-7); height: auto; } .catalogue { grid-template-columns: 1fr 1fr; } .catalogue__col { grid-column: auto; } }
+  /* the catalogue: 14 groups as columns */
+  .catalogue { margin-top: var(--s-6); align-items: start; }
+  .catalogue__group { margin-bottom: var(--s-5); }
+  .catalogue__group:last-child { margin-bottom: 0; }
+  .catalogue__label { font: 500 var(--t-label)/1.3 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-2); }
+  .catalogue__group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .catalogue__group li { font-size: 16px; line-height: 1.3; }
+  @media (max-width: 639px) {
+    #capture .panel { --p-h: 176px; }
+    .catalogue__group li { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm surface-pairs, buttons pill, mark wordmark (the client's icon), grounds topglow
+     palette: the client's own colours through start.mjs brand (App Switch's indigo-blue icon), pairing gabarito
+     effect: gradient-mesh in the one [data-visual] frame (#shortcuts)
+     moments: liquid-type on #statement, iris-opens on #catalogue -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="/app-switch/icon.png" alt="" width="28" height="28">App Switch</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#shortcuts">Shortcuts</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#capture">Capture</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split bg-topglow" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Version %AS_VERSION% for Apple silicon, macOS 13 or later</p>
+        <h1 id="hero-h">Keyboard shortcuts and 67 tools for your Mac</h1>
+        <p class="hero__lead">Open any app with one key, snap windows, capture and record the screen, and turn on only the tools you use, from clipboard history to Keep Awake.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#catalogue">See all 67 tools</a></div>
+      </div>
+      <div class="hero__media frame--lit span-6 start-7">
+        <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:540px;--ax:max(24px, 50% - 270px);--ay:56px;--ay-sm:24px" data-ui-loop>
+          <div class="ui ui-panel ui-search" data-ui="search" role="img" aria-label="App Switch Command Palette searching for mode and listing Presentation Mode, Dark Mode, Low Power Mode and other tools and switches">
+            <div class="ui-search__field">
+              <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+              <span class="ui-search__q"><span data-search-q>mode</span><i class="ui-search__caret"></i></span>
+              <kbd class="ui-search__kbd">⌃⌥⌘ Space</kbd>
+            </div>
+            <div class="ui-search__group">Tools and switches</div>
+            <ul class="ui-search__list" data-search-list>
+              <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 12.5 11 4.5l1.5 1.5-8 8H3z"/></svg></span><span class="ui-search__t">Presentation <b>Mode</b></span><span class="ui-search__m">⌃⌥⌘P</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11"/></svg></span><span class="ui-search__t">Dark <b>Mode</b></span><span class="ui-search__m">Switch</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5v11M12 2.5v11M4 8h8"/></svg></span><span class="ui-search__t">Low Power <b>Mode</b></span><span class="ui-search__m">System Extras</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 6h8v4a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z"/><path d="M11.5 7h1a1.5 1.5 0 0 1 0 3h-1"/></svg></span><span class="ui-search__t">Keep Awake for 1 Hour</span><span class="ui-search__m">Keep Awake</span></li>
+            </ul>
+            <div class="ui-search__group">Windows and apps</div>
+            <ul class="ui-search__list">
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M8 3.5v9"/></svg></span><span class="ui-search__t">Left Half</span><span class="ui-search__m">⌃⌥←</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M5 6h6v4H5z"/></svg></span><span class="ui-search__t">Isolate Front Window</span><span class="ui-search__m">Window Buttons</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h8v11H4z"/><path d="M6 6h4M6 9h4"/></svg></span><span class="ui-search__t">Open Clipboard History</span><span class="ui-search__m">⌃⌥⌘V</span></li>
+              <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t">Start or Stop Pomodoro</span><span class="ui-search__m">Pomodoro</span></li>
+            </ul>
+            <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>&larr;</kbd><kbd>&rarr;</kbd> switch off or on</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="shortcuts" aria-labelledby="shortcuts-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head"><h2 id="shortcuts-h">Shortcuts for apps, windows and links. <span class="muted">Each one is a key, a gesture or a click.</span></h2></div>
+          <div class="tabs" role="tablist" aria-label="What a shortcut can do">
+            <button class="tab" role="tab" id="tab-app" aria-selected="true" aria-controls="panel-app screen-app">Open an app</button>
+            <button class="tab" role="tab" id="tab-snap" aria-selected="false" aria-controls="panel-snap screen-snap" tabindex="-1">Snap a window</button>
+            <button class="tab" role="tab" id="tab-gesture" aria-selected="false" aria-controls="panel-gesture screen-gesture" tabindex="-1">Map a gesture</button>
+            <button class="tab" role="tab" id="tab-link" aria-selected="false" aria-controls="panel-link screen-link" tabindex="-1">Pick a browser</button>
+          </div>
+          <div class="stack-4" style="margin-top: var(--s-6)">
+            <div role="tabpanel" id="panel-app" aria-labelledby="tab-app"><p class="t-lead">Give Right Command and K to Notes. One tap opens it, brings it forward or hides it again.</p></div>
+            <div role="tabpanel" id="panel-snap" aria-labelledby="tab-snap" hidden><p class="t-lead">Control, Option and an arrow put a window in a half, third or corner, or on the next display.</p></div>
+            <div role="tabpanel" id="panel-gesture" aria-labelledby="tab-gesture" hidden><p class="t-lead">Three-finger taps, Magic Mouse swipes and mouse buttons 4 to 8 can each open an app or run a shortcut.</p></div>
+            <div role="tabpanel" id="panel-link" aria-labelledby="tab-link" hidden><p class="t-lead">Click a link in Slack or Mail and choose the browser and profile it opens in. Press 1 to 9 to pick, or add a Link Rule so a site always opens in the same one.</p></div>
+          </div>
+        </div>
+        <div class="frame frame--split span-6 start-7" data-visual data-fx="gradient-mesh" data-fx-seed="41">
+          <div class="stage stage--fade-br">
+            <div id="screen-app" role="tabpanel" aria-labelledby="tab-app"><img loading="lazy" class="as-shot" src="/app-switch/editor.png" alt="The App Switch shortcut editor with Right Command and K assigned to Notes" width="1020" height="874"></div>
+            <div id="screen-snap" role="tabpanel" aria-labelledby="tab-snap" hidden>
+              <div class="ui as-snap" role="img" aria-label="Notes snapped to the left half and Calendar to the right half of the screen">
+                <div class="as-snap__bar"><span class="as-keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></span>Left half</div>
+                <div class="as-snap__win is-on"><b>Notes</b><i></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:60%"></i></div>
+                <div class="as-snap__win"><b>Calendar</b><i></i><i style="width:55%"></i><i style="width:80%"></i><i style="width:65%"></i></div>
+              </div>
+            </div>
+            <div id="screen-gesture" role="tabpanel" aria-labelledby="tab-gesture" hidden>
+              <ul class="ui as-list" role="img" aria-label="Gesture list: three-finger tap snaps left, four-finger click opens Safari, Magic Mouse two-finger swipe runs a shortcut, mouse button 4 opens Calendar">
+                <li class="as-list__head">Trackpad, Magic Mouse and mouse buttons</li>
+                <li class="as-row"><span class="as-num">3</span><span>Three-finger tap<small>Snap window left</small></span><span class="as-keys"><kbd>Trackpad</kbd></span></li>
+                <li class="as-row"><span class="as-num">4</span><span>Four-finger click<small>Open Safari</small></span><span class="as-keys"><kbd>Trackpad</kbd></span></li>
+                <li class="as-row"><span class="as-num">2</span><span>Two-finger swipe left<small>Run a shortcut</small></span><span class="as-keys"><kbd>Magic Mouse</kbd></span></li>
+                <li class="as-row"><span class="as-num">4</span><span>Button 4<small>Open Calendar</small></span><span class="as-keys"><kbd>Mouse</kbd></span></li>
+                <li class="as-row"><span class="as-num">5</span><span>Button 5 with ⌥<small>Mission Control</small></span><span class="as-keys"><kbd>Mouse</kbd></span></li>
+              </ul>
+            </div>
+            <div id="screen-link" role="tabpanel" aria-labelledby="tab-link" hidden>
+              <ul class="ui as-list" role="img" aria-label="Browser Picker opened from Slack, listing Chrome Work, Chrome Personal, Safari, Firefox and Edge">
+                <li class="as-list__head"><img loading="lazy" width="32" height="32" src="/app-switch/icons/slack.svg" alt="">github.com/team/project/pull/42</li>
+                <li class="as-row is-sel"><img loading="lazy" width="32" height="32" src="/app-switch/icons/chrome.svg" alt=""><span>Chrome<small>Work</small></span><span class="as-keys"><kbd>1</kbd></span></li>
+                <li class="as-row"><img loading="lazy" width="32" height="32" src="/app-switch/icons/chrome.svg" alt=""><span>Chrome<small>Personal</small></span><span class="as-keys"><kbd>2</kbd></span></li>
+                <li class="as-row"><img loading="lazy" width="32" height="32" src="/app-switch/icons/safari.svg" alt=""><span>Safari</span><span class="as-keys"><kbd>3</kbd></span></li>
+                <li class="as-row"><img loading="lazy" width="32" height="32" src="/app-switch/icons/firefox.svg" alt=""><span>Firefox<small>Private window</small></span><span class="as-keys"><kbd>4</kbd></span></li>
+                <li class="as-row"><img loading="lazy" width="32" height="32" src="/app-switch/icons/microsoft-edge.svg" alt=""><span>Edge</span><span class="as-keys"><kbd>5</kbd></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="tools-h">Every tool has its own page</h2>
+        <p class="span-6 start-7">Pick a group in the sidebar, turn on a tool and give it a shortcut. Turn the group off and its shortcuts, menus and icons go with it. <a class="link" href="#catalogue">See the tool list</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="App Switch settings: the Power Tweaks group with Finder Tweaks open and its options switched on" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Off" data-work="Turning on" data-done="On">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><img loading="lazy" src="/app-switch/icon.png" alt="" width="16" height="16"> App Switch · Power Tweaks</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav">Capture<em>4</em></span>
+                <span class="ui-win__nav">Clipboard<em>6</em></span>
+                <span class="ui-win__nav">Windows<em>4</em></span>
+                <span class="ui-win__nav">Menu Bar<em>4</em></span>
+                <span class="ui-win__nav">Timers<em>3</em></span>
+                <span class="ui-win__nav">Screen<em>5</em></span>
+                <span class="ui-win__nav">System<em>11</em></span>
+                <span class="ui-win__nav">Sound<em>7</em></span>
+                <span class="ui-win__nav is-on">Tweaks<em>11</em></span>
+                <span class="ui-win__nav">Links<em>1</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span></span><span>Tool</span><span>Does</span><span>State</span><span></span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">FT</span><span class="ui-win__who">Finder Tweaks</span><span class="ui-win__sub">Cut and paste moves files</span><span class="ui-win__st is-done" data-st>On</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">WB</span><span class="ui-win__who">Window Buttons</span><span class="ui-win__sub">Green fills the screen</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">DT</span><span class="ui-win__who">Dock Tweaks</span><span class="ui-win__sub">Click an icon to hide</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">QG</span><span class="ui-win__who">Quit Guard</span><span class="ui-win__sub">Press ⌘Q twice to quit</span><span class="ui-win__st is-done" data-st>On</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">AH</span><span class="ui-win__who">App Helpers</span><span class="ui-win__sub">Quit apps left idle</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">KP</span><span class="ui-win__who">Keyboard &amp; Pointer</span><span class="ui-win__sub">Caps Lock as Hyper</span><span class="ui-win__st is-done" data-st>On</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CC</span><span class="ui-win__who">Clipboard Cleaner</span><span class="ui-win__sub">Clear after a while</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">ST</span><span class="ui-win__who">Screenshot Tweaks</span><span class="ui-win__sub">Copy new screenshots</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">SN</span><span class="ui-win__who">Sound Tweaks</span><span class="ui-win__sub">Mute the mic while typing</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">DL</span><span class="ui-win__who">Downloads Tidy</span><span class="ui-win__sub">Archive old downloads</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SE</span><span class="ui-win__who">System Extras</span><span class="ui-win__sub">Hot corners, Flush DNS</span><span class="ui-win__st" data-st>Off</span><span class="ui-win__age"></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="as-page">
+            <div class="as-page__head">
+              <span class="as-page__ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h5l1.5 2h8.5v8h-15z"/></svg></span>
+              <span><span class="as-page__title">Finder Tweaks</span><br><span class="as-page__sub">Each option is off until you turn it on</span></span>
+            </div>
+            <div class="ui ui-panel ui-toggles" data-ui="toggles">
+              <div class="ui-head">
+                <div class="ui-title">In Finder</div>
+                <span class="ui-spacer"></span>
+                <div class="ui-meta" data-tg-count>5 of 8 on</div>
+              </div>
+              <ul class="ui-toggles__list">
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">⌘X then ⌘V moves files</span><span class="ui-tg__sub">Cut and paste, like Windows</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Command X then Command V moves files"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Return opens the selection</span><span class="ui-tg__sub">Rename moves to F2</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Return opens the selection"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Delete moves to the Trash</span><span class="ui-tg__sub">No ⌘ needed</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Delete moves to the Trash"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Esc goes up a folder</span><span class="ui-tg__sub">In any Finder window</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Escape goes up a folder"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">⌘V pastes an image as a file</span><span class="ui-tg__sub">Text becomes a .txt file</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Command V pastes an image as a file"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">⌘Q closes Finder windows</span><span class="ui-tg__sub">Finder keeps running</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Command Q closes Finder windows"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Delete goes back in Safari</span><span class="ui-tg__sub">Like it used to</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Delete goes back in Safari"><i></i></button></li>
+                <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">New Text File action</span><span class="ui-tg__sub">Give it a shortcut</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="New Text File action"><i></i></button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="statement" aria-labelledby="statement-h">
+    <div class="wrap">
+      <div class="grid">
+      <div class="span-6" data-moment="liquid-type" data-moment-opts='{"strength": 0.9}'>
+        <h2 class="mo-lt__type t-h1" id="statement-h" style="font-size: clamp(44px, 6vw, 96px); line-height: 1.02; max-width: 14ch">Each of the 67 tools stays off until you turn it on.</h2>
+        <p class="t-lead measure" style="margin-top: var(--s-6)">Nothing runs in the background that you did not choose, and none of the tools has a shortcut until you give it one. Clipboard History, Snippets, System Stats, Drop Shelf, Colour Picker, Quick Notes and the rest wait in the sidebar.</p>
+      </div>
+      <div class="span-6 start-7 as-on frame--lit">
+        <ul class="ui as-menu as-on__list" role="img" aria-label="Five of the 67 App Switch tools turned on, each with its shortcut or menu bar place; 61 stay off">
+          <li class="as-on__head"><span>Turned on</span><span>5 of 67</span></li>
+          <li><span>Command Palette</span><span>⌃⌥⌘Space</span></li>
+          <li><span>Clipboard History</span><span>⌃⌥⌘V</span></li>
+          <li><span>Presentation Mode</span><span>⌃⌥⌘P</span></li>
+          <li><span>Keep Awake</span><span>Menu bar</span></li>
+          <li><span>System Stats</span><span>Menu bar</span></li>
+          <li class="as-menu__sep"></li>
+          <li class="as-on__off"><span>62 more tools</span><span>Off</span></li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="capture" aria-labelledby="capture-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="capture-h">Capture Studio for screenshots and recordings. <span class="muted">Included on every plan.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Annotates a capture</h3>
+            <p>Arrows, text, counters, blur and redaction, each on one key: R for a rectangle, T for text.</p>
+            <div class="panel"><img class="frame__img" src="/app-switch/capture-editor.png" alt="The Capture Studio editor with an arrow, a box, numbered counters and a text label on a capture" width="1288" height="917" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Records the screen to MP4 or GIF</h3>
+            <p>An area or a whole screen, with system audio, the microphone, your keystrokes and the camera.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:40px" data-ui-loop>
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head"><div class="ui-title">Screen Recording</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 5 on</div></div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">System audio</span><span class="ui-tg__sub">What the Mac plays</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="System audio"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Microphone</span><span class="ui-tg__sub">Asked for when you turn it on</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Microphone"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Show keystrokes</span><span class="ui-tg__sub">Keys and clicks on screen</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Show keystrokes"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Camera in the corner</span><span class="ui-tg__sub">A round mirror</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Camera in the corner"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Save as GIF</span><span class="ui-tg__sub">MP4 by default</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Save as GIF"><i></i></button></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Captures a scrolling page as one image</h3>
+          <p>Start Scrolling Capture, scroll the page, and App Switch joins every screen into one tall PNG.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Scrolling capture saved<time>now</time></span><span class="ui-note__body">6 screens joined into one PNG</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Annotate</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h8v11H4z"/><path d="M6 6h4M6 9h4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Text copied from the screen<time>2m</time></span><span class="ui-note__body">14 lines from a PDF preview</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Recording saved<time>9m</time></span><span class="ui-note__body">0:42 MP4 with microphone</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Keeps every capture in History</h3>
+          <p>Copy, edit or pin any capture above your other windows, and repeat the last area with one key.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">After a capture</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 5</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Copied to the clipboard</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Saved to History</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pinned above other windows</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Text copied out of it</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Dragged into Slack</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="catalogue" style="--hm: 2" aria-labelledby="catalogue-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="section-head"><h2 id="catalogue-h">All 67 tools in 14 groups</h2></div>
+      <div class="catalogue grid">
+        <div class="span-3 catalogue__col">
+          <div class="catalogue__group"><p class="catalogue__label">Command Palette</p><ul><li>Command Palette</li><li>Quick Switches</li><li>Presentation Mode</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Capture Studio</p><ul><li>Capture</li><li>Screen Recording</li><li>Scrolling Capture</li><li>History &amp; Pins</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Clipboard &amp; Text</p><ul><li>Clipboard History</li><li>Snippets</li><li>Text Case</li><li>QR Code</li><li>Translate Selection</li><li>Dictation &amp; Transcription</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Links</p><ul><li>Browser Picker</li><li>Link Rules</li></ul></div>
+        </div>
+        <div class="span-3 catalogue__col">
+          <div class="catalogue__group"><p class="catalogue__label">Windows &amp; Apps</p><ul><li>Window Switcher</li><li>Window Layouts</li><li>Dim Background</li><li>Shortcut Cheat Sheet</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Menu Bar</p><ul><li>Hide Menu Bar Icons</li><li>System Stats</li><li>Calendar &amp; World Clocks</li><li>Quick Notes</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Keep Awake and Timers</p><ul><li>Keep Awake</li><li>Countdown</li><li>Pomodoro</li><li>Alarms</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Screen</p><ul><li>Colour Picker</li><li>Text from Screen</li><li>Screenshot</li><li>Screen Ruler</li><li>Float Window</li></ul></div>
+        </div>
+        <div class="span-3 catalogue__col">
+          <div class="catalogue__group"><p class="catalogue__label">Files</p><ul><li>Drop Shelf</li><li>App Uninstaller</li><li>Disk Space Map</li><li>Image &amp; PDF Converter</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Presenting</p><ul><li>Keystrokes &amp; Clicks</li><li>Camera Mirror</li><li>Focus Blocker</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">System</p><ul><li>Dark Mode</li><li>Desktop Icons</li><li>Hidden Files</li><li>Quit All Apps</li><li>Force Quit</li><li>Keyboard Cleaning</li><li>Lock Screen</li><li>Sleep Display</li><li>Eject All Disks</li><li>Empty Trash</li></ul></div>
+        </div>
+        <div class="span-3 catalogue__col">
+          <div class="catalogue__group"><p class="catalogue__label">Sound &amp; Devices</p><ul><li>Microphone Mute</li><li>Audio Devices</li><li>Bluetooth Connect</li><li>Night Shift &amp; Brightness</li><li>External Displays</li><li>Scroll Direction</li><li>Accessory Battery</li></ul></div>
+          <div class="catalogue__group"><p class="catalogue__label">Power Tweaks</p><ul><li>Finder Tweaks</li><li>Window Buttons</li><li>Dock Tweaks</li><li>Quit Guard</li><li>App Helpers</li><li>Keyboard &amp; Pointer</li><li>Clipboard Cleaner</li><li>Screenshot Tweaks</li><li>Sound Tweaks</li><li>Downloads Tidy</li><li>System Extras</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-3 stack-4">
+          <img loading="lazy" class="pricing__icon" src="/app-switch/icon.png" alt="The App Switch app icon" width="96" height="96">
+          <h2 id="pricing-h">Pricing</h2>
+          <p>Every plan includes all 67 tools, Capture Studio, window snapping, gestures and updates inside the app.</p>
+          <p><a class="link" href="/app-switch/releases">Read the version history</a></p>
+        </div>
+        <article class="card card--plan span-4 start-5">
+          <h3>Free plan</h3>
+          <p class="muted">After the trial</p>
+          <p class="price"><span class="t-stat">$0</span></p>
+          <a class="btn btn--secondary" href="#faq">Read the trial terms</a>
+          <ul class="checks"><li>15 days with unlimited app shortcuts</li><li>The trial starts when you first open App Switch</li><li>Then your first three app shortcuts stay active</li><li>Every other shortcut stays saved</li><li>No account needed</li></ul>
+        </article>
+        <article class="card card--plan is-featured span-4 start-9">
+          <h3>Unlimited plan</h3>
+          <p class="muted">%AS_UNLIMITED_NOTE%</p>
+          <p class="price"><span class="t-stat">US$4.99</span><span class="muted">once</span></p>
+          <a class="btn btn--secondary" href="/app-switch/support">Get purchase help</a>
+          <ul class="checks"><li>Every app shortcut active</li><li>Your saved shortcuts come back on</li><li>One payment, no subscription</li><li>Check a code in the License Manager</li><li>Recover a purchase by email</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="muted">Setup, permissions and purchases.</p>
+          <p><a class="link" href="/app-switch/support">Read the support page</a></p>
+          <ul class="ui as-menu" role="img" aria-label="The App Switch menu bar menu with Check for Updates selected">
+            <li><span>Open App Switch…</span></li>
+            <li><span>Command Palette…</span><span>⌃⌥⌘Space</span></li>
+            <li><span>Running Apps</span><span>›</span></li>
+            <li><span>Trackpad</span><span>›</span></li>
+            <li class="as-menu__sep"></li>
+            <li><span>Keep Awake</span><span>›</span></li>
+            <li><span>Pomodoro</span><span>›</span></li>
+            <li class="as-menu__sep"></li>
+            <li class="is-sel"><span>Check for Updates…</span></li>
+            <li><span>Quit App Switch</span><span>⌘Q</span></li>
+          </ul>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Which Macs does it run on?</h3><p>Apple silicon Macs with macOS 13 or later. Translate Selection needs macOS 15.</p></div>
+          <div class="faq__item"><h3>What permissions does App Switch ask for?</h3><p>Accessibility for shortcuts and windows. Screen Recording only when you turn on a capture tool, window previews or the zoom lens.</p></div>
+          <div class="faq__item"><h3>What happens when the App Switch trial ends?</h3><p>Your first three app shortcuts stay active. The others stay saved and come back when you buy Unlimited. Tools keep working.</p></div>
+          <div class="faq__item"><h3>How do App Switch updates arrive?</h3><p>From version 1.5, App Switch checks at launch and once a day. Choose Check for Updates… in its menu bar icon to look now.</p></div>
+          <div class="faq__item"><h3>Can I move my shortcuts to another Mac?</h3><p>Yes. Export them as a JSON file, then restore or merge it on the other Mac and review any conflicts.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Try every tool free for 15 days</h2>
+        <p>Version %AS_VERSION% for Apple silicon Macs with macOS 13 or later.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="%AS_DOWNLOAD%">Download free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img loading="lazy" src="/app-switch/icon.png" alt="" width="28" height="28">App Switch</a>
+          <p class="footer__lede">Shortcuts and tools for the Mac.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Shortcuts</h3><ul><li><a href="#shortcuts">Apps and windows</a></li><li><a href="#statement">How tools work</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#tools">Tool pages</a></li><li><a href="#catalogue">All 67 tools</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Capture</h3><ul><li><a href="#capture">Capture Studio</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="/app-switch/support">Support</a></li><li><a href="/app-switch/releases">Version history</a></li><li><a href="/app-switch/license/">License Manager</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Awais Jamil &nbsp; <a href="/app-switch/privacy">Privacy</a> &nbsp; <a href="/app-switch/terms">Terms</a></span>
+        <div class="socials"></div>
+        <span class="credits">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="%AS_DOWNLOAD%">Download free trial</a>
+</nav>
+
+<script type="module" src="/app-switch/kit/system.js"></script>
+<script type="module" src="/app-switch/kit/motion/motion.js"></script>
+<script type="module" src="/app-switch/kit/layout/layout.js"></script>
+</body>
+</html>

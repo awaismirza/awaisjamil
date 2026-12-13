@@ -75,6 +75,8 @@ export function directProductPages() {
         const supportLink = product.support.primaryLink
 
         for (const page of entries) {
+          // A product with its own static overview (app-switch/index.html) keeps that page.
+          if (!page.route && product.staticOverview) continue
           const title = escape(page.route ? `${product.name} — ${page.title}` : product.name)
           const path = pathFor(page.route)
           const canonical = escape(new URL(path, site.domain).href)
