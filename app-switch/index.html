@@ -96,6 +96,9 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
   /* the hero hugs its content and the Deck section follows closely, so no empty screen sits between them */
   main > .hero { height: auto; min-height: 0; padding-bottom: var(--s-7, 48px); }
   main > #deck { height: auto; padding-top: var(--s-7, 48px); }
+  main > #catalogue, main > #capture { height: auto; min-height: 0; }
+  main > #catalogue > .wrap { display: block; height: auto; }
+  main > #capture > .wrap { display: flex; flex-direction: column; gap: var(--s-7); height: auto; }
   /* tabs tour screens */
   .as-snap { position: absolute; inset: 56px 0 0 56px; border-radius: 12px 0 0 0; background: var(--u-bg); border: 1px solid var(--u-border); border-right: 0; border-bottom: 0; box-shadow: var(--u-shadow); padding: 16px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 12px; }
   .as-snap__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--u-muted); }
@@ -122,6 +125,7 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
   /* features: the captures 2x2 */
   #capture .panel { --p-h: 300px; }
   #capture .panel > img.frame__img { object-fit: cover; object-position: 0 0; }
+  #capture .panel > img.frame__img[src$="capture-editor.png"] { object-fit: contain; object-position: center; background: var(--u-bg, #0d0e12); }
   #pricing .pricing__icon { width: 96px; height: 96px; }
   @media (min-width: 1024px) { #pricing .card--plan { min-height: min(640px, calc(100svh - 200px)); } }
   /* the menu bar menu (FAQ) */
@@ -371,7 +375,7 @@ html[data-ground="sky"] { --ground-bg: #262b16; --ground-surface: #30361c; --gro
           <article class="card card--row card--open span-6">
             <h3>Annotates a capture</h3>
             <p>Arrows, text, counters, blur and redaction, each on one key: R for a rectangle, T for text.</p>
-            <div class="panel"><img class="frame__img" src="/app-switch/capture-editor.png" alt="The Capture Studio editor with an arrow, a box, numbered counters and a text label on a capture" width="1288" height="917" loading="lazy"></div>
+            <div class="panel"><img class="frame__img" src="/app-switch/capture-editor.png" alt="A capture marked up in Capture Studio with an arrow, a box, numbered counters and a text label" width="1180" height="708" loading="lazy"></div>
           </article>
           <article class="card card--row card--open span-6">
             <h3>Records the screen to MP4 or GIF</h3>
