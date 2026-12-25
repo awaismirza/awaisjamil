@@ -162,7 +162,7 @@ export const appSwitch = {
       { icon: MenuSquare, name: 'Menu Bar', description: 'Tidy the menu bar and add stats, a calendar, world clocks and notes to it.', tools: ['Hide Menu Bar Icons', 'System Stats', 'Calendar & World Clocks', 'Quick Notes'] },
       { icon: Timer, name: 'Keep Awake & Timers', description: 'Stop the Mac sleeping for a while, run countdowns and Pomodoro rounds, and set alarms.', tools: ['Keep Awake', 'Countdown', 'Pomodoro', 'Alarms'] },
       { icon: Monitor, name: 'Screen', description: 'Pick colours, read text, measure and pin what is on screen.', tools: ['Colour Picker', 'Text from Screen', 'Screenshot', 'Screen Ruler', 'Float Window'] },
-      { icon: Files, name: 'Files', description: 'Park dragged files, remove apps cleanly, see what fills the disk and convert files.', tools: ['Mac Care', 'Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
+      { icon: Files, name: 'Files', description: 'Park dragged files, remove apps cleanly, see what fills the disk and convert files.', tools: ['Mac Care', 'Disk Speed Test', 'Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
       { icon: Presentation, name: 'Presenting', description: 'Show keys and clicks, draw on screen, spotlight or zoom the pointer, and mirror the camera.', tools: ['Keystrokes & Clicks', 'Presentation Mode', 'Camera Mirror'] },
       { icon: Settings2, name: 'System', description: 'One-shortcut switches for the things you dig through menus for.', tools: ['Dark Mode', 'Desktop Icons', 'Hidden Files', 'Quit All Apps', 'Force Quit', 'Keyboard Cleaning', 'Lock Screen', 'Sleep Display', 'Eject All Disks', 'Empty Trash', 'Focus Blocker'] },
       { icon: Speaker, name: 'Sound & Devices', description: 'Microphone, speakers, Bluetooth, displays, scrolling and accessory batteries.', tools: ['Microphone Mute', 'Audio Devices', 'Bluetooth Connect', 'Night Shift & Brightness', 'External Displays', 'Scroll Direction', 'Accessory Battery'] },
@@ -180,6 +180,13 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.7 · Disk Speed Test', blocks: [
+        { p: 'December 25, 2026 · Build 25' },
+        { ul: [
+          'Open Tools → Files → Disk Speed Test and choose a folder on your Mac or a connected drive.',
+          'Quick writes and reads a 256 MiB temporary file. Sustained uses 2 GiB. Watch throughput as the test runs, compare matching runs and copy the results without sharing the folder path.',
+        ] },
+      ] },
       { heading: 'Version 2.6 · Mac Care and Spotlight zoom', blocks: [
         { p: 'December 25, 2026 · Build 24' },
         { ul: [
