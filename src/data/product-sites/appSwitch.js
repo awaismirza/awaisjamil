@@ -1,6 +1,6 @@
 import { AppWindow, ArchiveRestore, Bluetooth, Camera, ClipboardList, Coffee, Command, EyeOff, Files, FolderOpen, Gauge, Globe, Hand, Keyboard, Link, Lock, MenuSquare, MicOff, Monitor, Moon, Mouse, MousePointer2, PanelBottom, PanelsTopLeft, PenTool, Power, Presentation, Settings2, ShieldCheck, Speaker, Sunset, Timer, ToggleRight, Video, Wrench, Zap } from 'lucide-react'
 
-const downloadUrl = '/app-switch/downloads/App-Switch-2.7-arm64.dmg'
+const downloadUrl = '/app-switch/downloads/App-Switch-2.8-arm64.dmg'
 const version = downloadUrl.match(/App-Switch-([\d.]+)-arm64\.dmg$/)[1]
 const releasesPath = '/app-switch/releases'
 
@@ -17,7 +17,7 @@ const studioFeatures = [
   { icon: ClipboardList, title: 'Clipboard and text', description: 'Keep a searchable clipboard history that skips password managers. Expand snippets as you type, change text case, make QR codes, and translate or dictate text on your Mac.' },
   { icon: Gauge, title: 'System Stats', description: 'Show CPU, memory or network in the menu bar. Click for graphs, the busiest processes, memory and swap, disk activity, and battery health and cycles.' },
   { icon: Timer, title: 'Keep Awake and timers', description: 'Keep your Mac awake for a set time, run a countdown or a Pomodoro, and set alarms, all from the menu bar.' },
-  { icon: Wrench, title: 'More than 50 tools', description: 'Turn on only what you need. Options include a window switcher, menu bar icon hider, calendar and world clocks, drop shelf, app uninstaller, disk space map, colour picker, screen ruler, presenter tools, audio devices and more. Each tool has its own page, settings and shortcuts.' },
+  { icon: Wrench, title: '78 tools', description: 'Turn on only what you need. Options include a window switcher, menu bar icon hider, calendar and world clocks, drop shelf, app uninstaller, disk space map, colour picker, screen ruler, presenter tools, audio devices and more. Each tool has its own page, settings and shortcuts.' },
 ]
 
 // Highlights of the latest release (2.1). When the next release ships, fold these into
@@ -153,7 +153,7 @@ export const appSwitch = {
   toolCatalog: {
     id: 'tools',
     label: 'Tools',
-    title: 'More than 50 tools, off until you want them',
+    title: '78 tools, off until you want them',
     sub: 'Each tool has its own page, settings and optional shortcuts. Turn on a whole group or just one tool.',
     groups: [
       { icon: Camera, name: 'Capture Studio', description: 'Capture, annotate, beautify, pin and record the screen, with a history of everything you take.', tools: ['Capture & Annotate', 'Screen Recording', 'Scrolling Capture', 'Capture History'] },
@@ -162,7 +162,7 @@ export const appSwitch = {
       { icon: MenuSquare, name: 'Menu Bar', description: 'Tidy the menu bar and add stats, a calendar, world clocks and notes to it.', tools: ['Hide Menu Bar Icons', 'System Stats', 'Calendar & World Clocks', 'Quick Notes'] },
       { icon: Timer, name: 'Keep Awake & Timers', description: 'Stop the Mac sleeping for a while, run countdowns and Pomodoro rounds, and set alarms.', tools: ['Keep Awake', 'Countdown', 'Pomodoro', 'Alarms'] },
       { icon: Monitor, name: 'Screen', description: 'Pick colours, read text, measure and pin what is on screen.', tools: ['Colour Picker', 'Text from Screen', 'Screenshot', 'Screen Ruler', 'Float Window'] },
-      { icon: Files, name: 'Files', description: 'Park dragged files, remove apps cleanly, see what fills the disk and convert files.', tools: ['Mac Care', 'Disk Speed Test', 'Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
+      { icon: Files, name: 'Files', description: 'Compress videos, save your own exports, review apps before removal and measure disk speed.', tools: ['Mac Care', 'Disk Speed Test', 'Video Compressor', 'YouTube Downloads', 'Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
       { icon: Presentation, name: 'Presenting', description: 'Show keys and clicks, draw on screen, spotlight or zoom the pointer, and mirror the camera.', tools: ['Keystrokes & Clicks', 'Presentation Mode', 'Camera Mirror'] },
       { icon: Settings2, name: 'System', description: 'One-shortcut switches for the things you dig through menus for.', tools: ['Dark Mode', 'Desktop Icons', 'Hidden Files', 'Quit All Apps', 'Force Quit', 'Keyboard Cleaning', 'Lock Screen', 'Sleep Display', 'Eject All Disks', 'Empty Trash', 'Focus Blocker'] },
       { icon: Speaker, name: 'Sound & Devices', description: 'Microphone, speakers, Bluetooth, displays, scrolling and accessory batteries.', tools: ['Microphone Mute', 'Audio Devices', 'Bluetooth Connect', 'Night Shift & Brightness', 'External Displays', 'Scroll Direction', 'Accessory Battery'] },
@@ -180,6 +180,17 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.8 · Video Compressor and app cleanup', blocks: [
+        { p: 'December 25, 2026 · Build 26' },
+        { ul: [
+          'In Files, queue videos for smaller phone-friendly MP4 copies. Choose 360p or a higher resolution, see the savings and keep the originals. Clip Prep can also trim a clip before export.',
+          'YouTube Downloads opens Studio or Takeout for your own uploads. Save exported files or direct HTTPS video links you have permission to use.',
+          'Review an app’s caches, preferences and support files before moving selected items to Trash. Restore them from Recovery during the same session.',
+          'Compare matching Disk Speed Test runs and save a report. Open System, Power Tweaks and Quick Utilities from one menu.',
+          'Capture an area with system sound, reopen annotations to edit them, or save your Presentation drawing with ⌘S.',
+          'Find processes and eject disks in System Stats. Search menu bar items and see the version and edition at the bottom of the main window.',
+        ] },
+      ] },
       { heading: 'Version 2.7 · Disk Speed Test', blocks: [
         { p: 'December 25, 2026 · Build 25' },
         { ul: [
