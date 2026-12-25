@@ -162,7 +162,7 @@ export const appSwitch = {
       { icon: MenuSquare, name: 'Menu Bar', description: 'Tidy the menu bar and add stats, a calendar, world clocks and notes to it.', tools: ['Hide Menu Bar Icons', 'System Stats', 'Calendar & World Clocks', 'Quick Notes'] },
       { icon: Timer, name: 'Keep Awake & Timers', description: 'Stop the Mac sleeping for a while, run countdowns and Pomodoro rounds, and set alarms.', tools: ['Keep Awake', 'Countdown', 'Pomodoro', 'Alarms'] },
       { icon: Monitor, name: 'Screen', description: 'Pick colours, read text, measure and pin what is on screen.', tools: ['Colour Picker', 'Text from Screen', 'Screenshot', 'Screen Ruler', 'Float Window'] },
-      { icon: Files, name: 'Files', description: 'Park dragged files, remove apps cleanly, see what fills the disk and convert files.', tools: ['Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
+      { icon: Files, name: 'Files', description: 'Park dragged files, remove apps cleanly, see what fills the disk and convert files.', tools: ['Mac Care', 'Drop Shelf', 'App Uninstaller', 'Disk Space Map', 'Image & PDF Converter'] },
       { icon: Presentation, name: 'Presenting', description: 'Show keys and clicks, draw on screen, spotlight or zoom the pointer, and mirror the camera.', tools: ['Keystrokes & Clicks', 'Presentation Mode', 'Camera Mirror'] },
       { icon: Settings2, name: 'System', description: 'One-shortcut switches for the things you dig through menus for.', tools: ['Dark Mode', 'Desktop Icons', 'Hidden Files', 'Quit All Apps', 'Force Quit', 'Keyboard Cleaning', 'Lock Screen', 'Sleep Display', 'Eject All Disks', 'Empty Trash', 'Focus Blocker'] },
       { icon: Speaker, name: 'Sound & Devices', description: 'Microphone, speakers, Bluetooth, displays, scrolling and accessory batteries.', tools: ['Microphone Mute', 'Audio Devices', 'Bluetooth Connect', 'Night Shift & Brightness', 'External Displays', 'Scroll Direction', 'Accessory Battery'] },
@@ -180,6 +180,14 @@ export const appSwitch = {
     title: 'Version history',
     seoDescription: 'See what changed in each App Switch release, from keyboard shortcuts and window snapping to trackpad and mouse gestures.',
     sections: [
+      { heading: 'Version 2.6 · Mac Care and Spotlight zoom', blocks: [
+        { p: 'December 25, 2026 · Build 24' },
+        { ul: [
+          'Open Tools → Files → Mac Care to review storage, find duplicates and compare similar photos. Use the Mac Care menu to jump straight to a tool.',
+          'Smart Scan lets you review cleanup suggestions and save a receipt. Scheduled scans are optional. Free Up Space shows eligible local Time Machine restore points and asks before requesting their removal. Space savings depend on macOS.',
+          'In Presentation Mode, hold Shift for Spotlight and add Option to zoom inside the circle. Scroll to adjust magnification. Release Option to keep the spotlight without zoom.',
+        ] },
+      ] },
       { heading: 'Version 2.4.1 · A new icon', blocks: [
         { p: 'December 13, 2026 · Build 20' },
         { ul: [
